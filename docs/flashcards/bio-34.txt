@@ -1,0 +1,37 @@
+#separator:tab
+#html:true
+#notetype:Basic
+#deck:ImatPath::Biology::Gas exchange, digestion & excretion
+#guid column:1
+#tags column:4
+bio34-031	<b>alveolus</b>: what is it?	An <b>alveolus</b> has features that speed up <b>diffusion</b>: a <b>huge total area</b>, walls <b>one cell thick</b>, a dense <b>capillary network</b>, a moist surface, and <b>surfactant</b>, which stops it collapsing.	ImatPath Biology term
+bio34-032	<b>Haemoglobin</b>: what is it?	<b>Haemoglobin</b> has <b>four</b> protein chains, each with a haem group containing <b>Fe<sup>2+</sup></b>, so it carries up to <b>four O<sub>2</sub></b>.	ImatPath Biology term
+bio34-033	<b>Peristalsis</b>: what is it?	<b>Peristalsis</b>, waves of smooth muscle contraction, moves food along.	ImatPath Biology term
+bio34-034	<b>Bile</b>: what is it?	<b>Bile</b> is made by the <b>liver</b> and stored in the <b>gall bladder</b>.	ImatPath Biology term
+bio34-035	<b>nephron</b>: what is it?	Each kidney has a <b>cortex</b> (outer) and a <b>medulla</b> (inner), and about a million <b>nephron</b>s.	ImatPath Biology term
+bio34-036	<b>Osmoregulation</b>: what is it?	<b>Osmoregulation</b> keeps the water content of the blood constant.	ImatPath Biology term
+bio34-004	<small>Airways, alveoli and breathing</small><br><b>Diaphragm</b><br><i>Inhalation · Exhalation at rest?</i>	<b>Inhalation:</b> Contracts, flattens<br><b>Exhalation at rest:</b> Relaxes, domes	ImatPath Biology recall
+bio34-005	<small>Airways, alveoli and breathing</small><br><b>External intercostals</b><br><i>Inhalation · Exhalation at rest?</i>	<b>Inhalation:</b> Contract, ribs up and out<br><b>Exhalation at rest:</b> Relax	ImatPath Biology recall
+bio34-006	<small>Airways, alveoli and breathing</small><br><b>Chest volume</b><br><i>Inhalation · Exhalation at rest?</i>	<b>Inhalation:</b> Increases<br><b>Exhalation at rest:</b> Decreases	ImatPath Biology recall
+bio34-007	<small>Airways, alveoli and breathing</small><br><b>Lung pressure</b><br><i>Inhalation · Exhalation at rest?</i>	<b>Inhalation:</b> <b>Below</b> atmospheric<br><b>Exhalation at rest:</b> <b>Above</b> atmospheric	ImatPath Biology recall
+bio34-008	<small>Airways, alveoli and breathing</small><br><b>Energy</b><br><i>Inhalation · Exhalation at rest?</i>	<b>Inhalation:</b> Active<br><b>Exhalation at rest:</b> <b>Passive</b>	ImatPath Biology recall
+bio34-010	<small>Transport of gases</small><br><b>Bound to haemoglobin</b><br><i>Approximate share?</i>	About 23%	ImatPath Biology recall
+bio34-011	<small>Transport of gases</small><br><b>Dissolved in plasma</b><br><i>Approximate share?</i>	About 7%	ImatPath Biology recall
+bio34-012	<small>The digestive system</small><br><b>Chief cells</b><br><i>Secretes?</i>	<b>Pepsinogen</b> (activated to pepsin)	ImatPath Biology recall
+bio34-013	<small>The digestive system</small><br><b>Parietal cells</b><br><i>Secretes?</i>	<b>HCl</b> and <b>intrinsic factor</b> (needed to absorb <b>vitamin B12</b>)	ImatPath Biology recall
+bio34-015	<small>Enzymes, bile and the pancreas</small><br><b>Carbohydrates</b><br><i>Enzymes (where they act) · Final products?</i>	<b>Enzymes (where they act):</b> Salivary amylase (mouth), pancreatic amylase, maltase, sucrase, lactase (small intestine)<br><b>Final products:</b> <b>Monosaccharides</b>	ImatPath Biology recall
+bio34-016	<small>Enzymes, bile and the pancreas</small><br><b>Proteins</b><br><i>Enzymes (where they act) · Final products?</i>	<b>Enzymes (where they act):</b> Pepsin (stomach), trypsin, chymotrypsin, peptidases (small intestine)<br><b>Final products:</b> <b>Amino acids</b>	ImatPath Biology recall
+bio34-017	<small>Enzymes, bile and the pancreas</small><br><b>Lipids</b><br><i>Enzymes (where they act) · Final products?</i>	<b>Enzymes (where they act):</b> <b>Lipase</b> (small intestine)<br><b>Final products:</b> <b>Fatty acids and monoglycerides</b>	ImatPath Biology recall
+bio34-018	<small>Enzymes, bile and the pancreas</small><br><b>Nucleic acids</b><br><i>Enzymes (where they act) · Final products?</i>	<b>Enzymes (where they act):</b> Nucleases<br><b>Final products:</b> Nucleotides, then smaller units	ImatPath Biology recall
+bio34-019	<small>Absorption and the liver</small><br><b>Glucose, galactose</b><br><i>Mechanism · Goes into?</i>	<b>Mechanism:</b> <b>Co-transport with Na<sup>+</sup></b><br><b>Goes into:</b> Blood capillary	ImatPath Biology recall
+bio34-021	<small>Absorption and the liver</small><br><b>Amino acids</b><br><i>Mechanism · Goes into?</i>	<b>Mechanism:</b> Active transport and co-transport<br><b>Goes into:</b> Blood capillary	ImatPath Biology recall
+bio34-022	<small>Absorption and the liver</small><br><b>Fatty acids</b><br><i>Mechanism · Goes into?</i>	<b>Mechanism:</b> Diffusion, rebuilt into triglycerides, packed as <b>chylomicrons</b><br><b>Goes into:</b> <b>Lacteal</b> (lymph)	ImatPath Biology recall
+bio34-023	<small>The kidneys and the nephron</small><br><b>Glomerulus and Bowman's capsule</b><br><i>What happens?</i>	<b>Ultrafiltration</b> by high pressure: water, glucose, ions, urea pass; <b>cells and large proteins do not</b>	ImatPath Biology recall
+bio34-024	<small>The kidneys and the nephron</small><br><b>Proximal convoluted tubule</b><br><i>What happens?</i>	Reabsorbs <b>all glucose and amino acids</b>, about two thirds of water and Na<sup>+</sup>; has microvilli and many mitochondria	ImatPath Biology recall
+bio34-026	<small>The kidneys and the nephron</small><br><b>Ascending limb of Henle</b><br><i>What happens?</i>	<b>Impermeable to water</b>; pumps out Na<sup>+</sup> and Cl<sup>−</sup>	ImatPath Biology recall
+bio34-027	<small>The kidneys and the nephron</small><br><b>Distal convoluted tubule</b><br><i>What happens?</i>	Fine control of ions and pH; <b>aldosterone</b> saves Na<sup>+</sup>	ImatPath Biology recall
+bio34-028	<small>The kidneys and the nephron</small><br><b>Collecting duct</b><br><i>What happens?</i>	Water reabsorption controlled by <b>ADH</b>	ImatPath Biology recall
+bio34-029	<small>Water balance and exercise</small><br><b>Low (dehydration)</b><br><i>Osmoreceptors in the hypothalamus · ADH · Collecting duct · Urine?</i>	<b>Osmoreceptors in the hypothalamus:</b> Stimulated<br><b>ADH:</b> <b>More</b><br><b>Collecting duct:</b> <b>More aquaporins</b>, more water reabsorbed<br><b>Urine:</b> <b>Small, concentrated</b>	ImatPath Biology recall
+bio34-001	Key points: <b>Breathing and gases</b>	• Inhalation is active: volume up, pressure down.<br>• Most CO<sub>2</sub> travels as <b>HCO<sub>3</sub><sup>−</sup></b>. <b>Bohr effect</b>: curve to the right releases O<sub>2</sub>.	ImatPath Biology summary
+bio34-002	Key points: <b>Digestion</b>	• Pepsin in the stomach; most digestion and absorption in the <b>small intestine</b>.<br>• Bile emulsifies, <b>no enzymes</b>. Lipids go to the <b>lacteal</b>.	ImatPath Biology summary
+bio34-003	Key points: <b>Kidneys</b>	• Filtration → reabsorption (PCT) → loop of Henle → DCT → collecting duct.<br>• <b>More ADH = less, more concentrated urine.</b>	ImatPath Biology summary

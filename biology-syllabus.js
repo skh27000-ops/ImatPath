@@ -8,7 +8,7 @@
     { t: 'Bioenergetics', items: ['ATP', 'Redox reactions in living things', 'Photosynthesis', 'Glycolysis, aerobic respiration and fermentation'] },
     { t: 'Reproduction and inheritance', items: ['Life cycles, sexual and asexual reproduction', 'Mendel’s laws and their applications', 'Chromosomal theory of inheritance and inheritance patterns', 'DNA structure and replication', 'The genetic code and protein synthesis', 'Prokaryotic DNA and eukaryotic chromosome structure', 'Genes and regulation of gene expression', 'Human genetics: mono- and multifactorial transmission', 'Hereditary diseases (autosomal and X-linked)', 'Biotechnology: recombinant DNA and its applications'] },
     { t: 'Inheritance and environment', items: ['Mutations', 'Natural and artificial selection', 'Evolutionary theories and the genetic basis of evolution'] },
-    { t: 'Anatomy and physiology of animals and humans', items: ['Animal tissues', 'Human systems and their interactions', 'Homeostasis'] }
+    { t: 'Anatomy and physiology of animals and humans', items: ['Animal tissues', 'Human systems and their interactions', 'Homeostasis', 'Nervous system, senses and muscles', 'Hormones and reproduction', 'Circulation, blood and immunity', 'Gas exchange, digestion and excretion'] }
   ];
   var LESSONS = TOPICS.reduce(function (a, g) { return a.concat(g.items); }, []);
 
@@ -124,7 +124,7 @@
       if (localStorage.getItem('ip_bio_order') === '2') return;
       var state = JSON.parse(localStorage.getItem('ip_chap') || '{}');
       var cur = state && state.Biology;
-      if (Array.isArray(cur) && cur.length === LESSONS.length) {
+      if (Array.isArray(cur) && cur.length === 30) {
         localStorage.setItem('ip_chap_bio_before_order', JSON.stringify(cur));
         state.Biology = cur.slice(3, 10).concat(cur.slice(0, 3), cur.slice(10));
         localStorage.setItem('ip_chap', JSON.stringify(state));
@@ -133,7 +133,18 @@
     } catch (e) {}
   }
 
-  function migrateStored() { migrateFrom28(); migrateOrder(); }
+  /* Lessons 31 to 34 were added at the end: lengthen saved progress so it is not reset. */
+  function migratePad() {
+    try {
+      var state = JSON.parse(localStorage.getItem('ip_chap') || '{}');
+      var cur = state && state.Biology;
+      if (!Array.isArray(cur) || cur.length < 30 || cur.length >= LESSONS.length) return;
+      while (cur.length < LESSONS.length) cur.push(0);
+      localStorage.setItem('ip_chap', JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function migrateStored() { migrateFrom28(); migrateOrder(); migratePad(); }
 
   function groupOfChapter(id) {
     for (var i = 0; i < QB_GROUPS.length; i++) if (QB_GROUPS[i].ids.indexOf(id) >= 0) return i;

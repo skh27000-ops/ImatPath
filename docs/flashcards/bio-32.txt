@@ -1,0 +1,39 @@
+#separator:tab
+#html:true
+#notetype:Basic
+#deck:ImatPath::Biology::Hormones & reproduction
+#guid column:1
+#tags column:4
+bio32-041	<b>hormone</b>: what is it?	A <b>hormone</b> is a chemical messenger released by an <b>endocrine gland</b> <b>into the blood</b>.	ImatPath Biology term
+bio32-042	<b>negative feedback</b>: what is it?	Most hormones are controlled by <b>negative feedback</b>: the result of the hormone <b>reduces</b> its release.	ImatPath Biology term
+bio32-043	<b>hypothalamus</b>: what is it?	The <b>hypothalamus</b> links the nervous and endocrine systems.	ImatPath Biology term
+bio32-044	<b>placenta</b>: what is it?	Later the <b>placenta</b> makes oestrogen and progesterone itself.	ImatPath Biology term
+bio32-003	<small>Hormones and how they act</small><br><b>Made from</b><br><i>Peptide and protein hormones · Steroid hormones?</i>	<b>Peptide and protein hormones:</b> Amino acids<br><b>Steroid hormones:</b> Cholesterol	ImatPath Biology recall
+bio32-004	<small>Hormones and how they act</small><br><b>Crosses the membrane</b><br><i>Peptide and protein hormones · Steroid hormones?</i>	<b>Peptide and protein hormones:</b> No (water soluble)<br><b>Steroid hormones:</b> <b>Yes</b> (lipid soluble)	ImatPath Biology recall
+bio32-006	<small>Hormones and how they act</small><br><b>Action</b><br><i>Peptide and protein hormones · Steroid hormones?</i>	<b>Peptide and protein hormones:</b> Through a <b>second messenger</b> (such as cAMP): fast<br><b>Steroid hormones:</b> Changes <b>gene transcription</b>: slower	ImatPath Biology recall
+bio32-008	<small>Hypothalamus, pituitary and other glands</small><br><b>Link to the hypothalamus</b><br><i>Anterior pituitary · Posterior pituitary?</i>	<b>Anterior pituitary:</b> <b>Blood vessels</b> carrying releasing hormones<br><b>Posterior pituitary:</b> <b>Neurons</b> (neurosecretion)	ImatPath Biology recall
+bio32-009	<small>Hypothalamus, pituitary and other glands</small><br><b>Makes its own hormones</b><br><i>Anterior pituitary · Posterior pituitary?</i>	<b>Anterior pituitary:</b> <b>Yes</b><br><b>Posterior pituitary:</b> <b>No</b>: stores and releases them	ImatPath Biology recall
+bio32-011	<small>Hypothalamus, pituitary and other glands</small><br><b>Thyroid</b><br><i>Hormone · Main effect?</i>	<b>Hormone:</b> <b>Thyroxine</b> (needs <b>iodine</b>)<br><b>Main effect:</b> Raises metabolic rate; growth and development	ImatPath Biology recall
+bio32-013	<small>Hypothalamus, pituitary and other glands</small><br><b>Parathyroid</b><br><i>Hormone · Main effect?</i>	<b>Hormone:</b> <b>Parathyroid hormone</b><br><b>Main effect:</b> <b>Raises</b> blood calcium	ImatPath Biology recall
+bio32-015	<small>Hypothalamus, pituitary and other glands</small><br><b>Adrenal medulla</b><br><i>Hormone · Main effect?</i>	<b>Hormone:</b> <b>Adrenaline</b><br><b>Main effect:</b> "Fight or flight"	ImatPath Biology recall
+bio32-016	<small>Hypothalamus, pituitary and other glands</small><br><b>Pancreas</b><br><i>Hormone · Main effect?</i>	<b>Hormone:</b> <b>Insulin</b>, <b>glucagon</b><br><b>Main effect:</b> Control of blood glucose	ImatPath Biology recall
+bio32-018	<small>Hypothalamus, pituitary and other glands</small><br><b>Gonads</b><br><i>Hormone · Main effect?</i>	<b>Hormone:</b> <b>Testosterone</b>, <b>oestrogen</b>, <b>progesterone</b><br><b>Main effect:</b> Reproduction and sexual characteristics	ImatPath Biology recall
+bio32-020	<small>Blood glucose and adrenaline</small><br><b>Cells</b><br><i>Insulin · Glucagon?</i>	<b>Insulin:</b> β cells<br><b>Glucagon:</b> α cells	ImatPath Biology recall
+bio32-022	<small>Blood glucose and adrenaline</small><br><b>Blood glucose</b><br><i>Insulin · Glucagon?</i>	<b>Insulin:</b> <b>Falls</b><br><b>Glucagon:</b> <b>Rises</b>	ImatPath Biology recall
+bio32-023	<small>The reproductive systems</small><br><b>Testes</b><br><i>Function?</i>	Make sperm and testosterone	ImatPath Biology recall
+bio32-025	<small>The reproductive systems</small><br><b>Leydig cells</b><br><i>Function?</i>	Secrete <b>testosterone</b>	ImatPath Biology recall
+bio32-027	<small>The reproductive systems</small><br><b>Epididymis</b><br><i>Function?</i>	Sperm mature and are stored	ImatPath Biology recall
+bio32-028	<small>The reproductive systems</small><br><b>Vas deferens</b><br><i>Function?</i>	Carries sperm to the urethra	ImatPath Biology recall
+bio32-030	<small>The reproductive systems</small><br><b>Ovaries</b><br><i>Function?</i>	Make oocytes, oestrogen and progesterone	ImatPath Biology recall
+bio32-032	<small>The reproductive systems</small><br><b>Uterus</b><br><i>Function?</i>	Where the embryo implants and grows; lining = <b>endometrium</b>	ImatPath Biology recall
+bio32-034	<small>The reproductive systems</small><br><b>Vagina</b><br><i>Function?</i>	Receives sperm; birth canal	ImatPath Biology recall
+bio32-035	<small>The menstrual cycle</small><br><b><b>FSH</b></b><br><i>Made by · Main role?</i>	<b>Made by:</b> Anterior pituitary<br><b>Main role:</b> Makes a <b>follicle</b> grow	ImatPath Biology recall
+bio32-037	<small>The menstrual cycle</small><br><b>Oestrogen</b><br><i>Made by · Main role?</i>	<b>Made by:</b> Growing follicle<br><b>Main role:</b> <b>Rebuilds</b> the endometrium; at high level triggers the LH surge	ImatPath Biology recall
+bio32-039	<small>Pregnancy and birth</small><br><b>O<sub>2</sub>, glucose, amino acids, water, antibodies (IgG)</b><br><i>Direction?</i>	Mother → fetus	ImatPath Biology recall
+bio32-045	<small>The menstrual cycle</small><br><b>Days 1 to 5</b>	menstruation, the lining is shed.	ImatPath Biology key idea
+bio32-046	<small>The menstrual cycle</small><br><b>Follicular phase</b>	a follicle grows and oestrogen rises.	ImatPath Biology key idea
+bio32-047	<small>The menstrual cycle</small><br><b>Ovulation</b>	the secondary oocyte is released.	ImatPath Biology key idea
+bio32-048	<small>The menstrual cycle</small><br><b>Luteal phase</b>	the empty follicle becomes the <b>corpus luteum</b>, which secretes progesterone.	ImatPath Biology key idea
+bio32-049	<small>Pregnancy and birth</small><br><b>ADH and oxytocin</b>	made in the hypothalamus, released by the posterior pituitary.	ImatPath Biology key idea
+bio32-001	Key points: <b>Hormones</b>	• Peptides act on <b>surface receptors</b>; steroids act <b>inside</b> the cell on genes.<br>• <b>ADH and oxytocin</b>: made in the hypothalamus, released by the posterior pituitary.<br>• <b>Insulin</b> lowers and <b>glucagon</b> raises blood glucose.	ImatPath Biology summary
+bio32-002	Key points: <b>Reproduction</b>	• Leydig cells: testosterone. Sertoli cells: support sperm.<br>• FSH grows the follicle; <b>LH surge → ovulation</b>; corpus luteum → <b>progesterone</b>.<br>• Fertilisation in the <b>oviduct</b>; implantation of the <b>blastocyst</b> in the uterus.<br>• <b>hCG</b> keeps the corpus luteum; the placenta exchanges without mixing blood.	ImatPath Biology summary

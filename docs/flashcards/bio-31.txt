@@ -1,0 +1,47 @@
+#separator:tab
+#html:true
+#notetype:Basic
+#deck:ImatPath::Biology::Nervous system, senses & muscles
+#guid column:1
+#tags column:4
+bio31-050	<b>neuron</b>: what is it?	A <b>neuron</b> is a cell specialised to carry electrical signals.	ImatPath Biology term
+bio31-051	<b>myelin sheath</b>: what is it?	Many axons are wrapped in a <b>myelin sheath</b>, a fatty insulating layer made by <b>Schwann cells</b> in the peripheral nervous system and by <b>oligodendrocytes</b> in the brain and spinal cord.	ImatPath Biology term
+bio31-052	<b>threshold</b>: what is it?	If it reaches the <b>threshold</b> (about <b>−55 mV</b>), an <b>action potential</b> happens.	ImatPath Biology term
+bio31-053	<b>synapse</b>: what is it?	A <b>synapse</b> is the junction between a neuron and another cell.	ImatPath Biology term
+bio31-054	<b>reflex</b>: what is it?	A <b>reflex</b> is a fast, automatic response that does not need a conscious decision.	ImatPath Biology term
+bio31-055	<b>Accommodation</b>: what is it?	<b>Accommodation</b> is the change of lens shape to focus at different distances.	ImatPath Biology term
+bio31-056	<b>sarcomere</b>: what is it?	It is filled with <b>myofibrils</b>, made of repeating units called <b>sarcomere</b>s.	ImatPath Biology term
+bio31-057	<b>sliding filament model</b>: what is it?	In the <b>sliding filament model</b>, the filaments <b>slide past each other</b>.	ImatPath Biology term
+bio31-004	<small>Neurons and the resting potential</small><br><b>Sensory</b><br><i>Carries the signal?</i>	From a receptor <b>to</b> the central nervous system	ImatPath Biology recall
+bio31-006	<small>Neurons and the resting potential</small><br><b>Motor</b><br><i>Carries the signal?</i>	From the central nervous system <b>to</b> a muscle or gland	ImatPath Biology recall
+bio31-008	<small>Action potentials</small><br><b>Repolarisation</b><br><i>What happens · Ion movement?</i>	<b>What happens:</b> The inside becomes negative again<br><b>Ion movement:</b> Na<sup>+</sup> channels close, <b>K<sup>+</sup> channels open</b>: K<sup>+</sup> moves <b>out</b>	ImatPath Biology recall
+bio31-010	<small>Action potentials</small><br><b>Return to rest</b><br><i>What happens · Ion movement?</i>	<b>What happens:</b> −70 mV again<br><b>Ion movement:</b> The resting ion balance is restored	ImatPath Biology recall
+bio31-012	<small>Reflexes, brain and autonomic system</small><br><b>Cerebellum</b><br><i>Main roles?</i>	<b>Balance</b> and <b>coordination</b> of movement	ImatPath Biology recall
+bio31-014	<small>Reflexes, brain and autonomic system</small><br><b>Hypothalamus</b><br><i>Main roles?</i>	<b>Homeostasis</b> (temperature, thirst, hunger) and control of the <b>pituitary</b>	ImatPath Biology recall
+bio31-016	<small>Reflexes, brain and autonomic system</small><br><b>Heart rate</b><br><i>Sympathetic ("fight or flight") · Parasympathetic ("rest and digest")?</i>	<b>Sympathetic ("fight or flight"):</b> Increases<br><b>Parasympathetic ("rest and digest"):</b> Decreases	ImatPath Biology recall
+bio31-018	<small>Reflexes, brain and autonomic system</small><br><b>Pupils</b><br><i>Sympathetic ("fight or flight") · Parasympathetic ("rest and digest")?</i>	<b>Sympathetic ("fight or flight"):</b> Widen<br><b>Parasympathetic ("rest and digest"):</b> Narrow	ImatPath Biology recall
+bio31-020	<small>Sensory receptors and the eye</small><br><b>Photoreceptor</b><br><i>Detects · Example?</i>	<b>Detects:</b> Light<br><b>Example:</b> Rods and cones	ImatPath Biology recall
+bio31-022	<small>Sensory receptors and the eye</small><br><b>Chemoreceptor</b><br><i>Detects · Example?</i>	<b>Detects:</b> Chemicals<br><b>Example:</b> Taste and smell	ImatPath Biology recall
+bio31-024	<small>Sensory receptors and the eye</small><br><b>Nociceptor</b><br><i>Detects · Example?</i>	<b>Detects:</b> Damage (pain)<br><b>Example:</b> Skin	ImatPath Biology recall
+bio31-027	<small>Sensory receptors and the eye</small><br><b>Lens</b><br><i>Function?</i>	Changes shape for <b>fine focusing</b>	ImatPath Biology recall
+bio31-029	<small>Sensory receptors and the eye</small><br><b>Retina</b><br><i>Function?</i>	Contains the <b>photoreceptors</b>	ImatPath Biology recall
+bio31-031	<small>Sensory receptors and the eye</small><br><b>Optic nerve</b><br><i>Function?</i>	Carries impulses to the brain	ImatPath Biology recall
+bio31-033	<small>Sensory receptors and the eye</small><br><b>Light needed</b><br><i>Rods · Cones?</i>	<b>Rods:</b> Work in <b>dim</b> light<br><b>Cones:</b> Need <b>bright</b> light	ImatPath Biology recall
+bio31-035	<small>Sensory receptors and the eye</small><br><b>Detail</b><br><i>Rods · Cones?</i>	<b>Rods:</b> Low<br><b>Cones:</b> <b>High</b>	ImatPath Biology recall
+bio31-037	<small>Sensory receptors and the eye</small><br><b>A near object</b><br><i>Ciliary muscle · Suspensory ligaments · Lens?</i>	<b>Ciliary muscle:</b> <b>Contracts</b><br><b>Suspensory ligaments:</b> <b>Slack</b><br><b>Lens:</b> <b>Fatter</b>, bends light more	ImatPath Biology recall
+bio31-039	<small>The ear</small><br><b>Semicircular canals (three)</b><br><i>Detects?</i>	<b>Rotation</b> of the head	ImatPath Biology recall
+bio31-041	<small>Bones, joints and tendons</small><br><b>Fibrous</b><br><i>Movement · Example?</i>	<b>Movement:</b> None (or almost none)<br><b>Example:</b> Between skull bones	ImatPath Biology recall
+bio31-043	<small>Bones, joints and tendons</small><br><b>Synovial</b><br><i>Movement · Example?</i>	<b>Movement:</b> <b>Free</b><br><b>Example:</b> Knee (hinge), hip (ball and socket)	ImatPath Biology recall
+bio31-045	<small>Muscle contraction</small><br><b>Control</b><br><i>Skeletal · Cardiac · Smooth?</i>	<b>Skeletal:</b> Voluntary<br><b>Cardiac:</b> Involuntary<br><b>Smooth:</b> Involuntary	ImatPath Biology recall
+bio31-047	<small>Muscle contraction</small><br><b>A band</b><br><i>What it is · During contraction?</i>	<b>What it is:</b> Whole length of myosin<br><b>During contraction:</b> <b>Unchanged</b>	ImatPath Biology recall
+bio31-058	<small>Neurons and the resting potential</small><br><b>Dendrites</b>	short branches that <b>receive</b> signals.	ImatPath Biology key idea
+bio31-059	<small>Neurons and the resting potential</small><br><b>Cell body</b>	contains the <b>nucleus</b> and most organelles.	ImatPath Biology key idea
+bio31-060	<small>Neurons and the resting potential</small><br><b>Axon</b>	a long fibre that carries the impulse <b>away</b> from the cell body to the <b>axon terminals</b>.	ImatPath Biology key idea
+bio31-061	<small>Action potentials</small><br><b>All-or-nothing</b>	below the threshold nothing happens; above it, the action potential always has the <b>same size</b>. A stronger stimulus gives <b>more impulses per second</b>, not bigger ones.	ImatPath Biology key idea
+bio31-062	<small>Action potentials</small><br><b>Speed</b>	conduction is faster in <b>myelinated</b> axons and in <b>wider</b> axons.	ImatPath Biology key idea
+bio31-063	<small>Sensory receptors and the eye</small><br><b>Myopia</b>	the image of a distant object forms <b>in front of</b> the retina. Corrected with a <b>diverging (concave)</b> lens.	ImatPath Biology key idea
+bio31-064	<small>Sensory receptors and the eye</small><br><b>Hyperopia</b>	the image would form <b>behind</b> the retina. Corrected with a <b>converging (convex)</b> lens.	ImatPath Biology key idea
+bio31-065	<small>Muscle contraction</small><br><b>Ligament</b>	bone to bone. <b>Tendon</b>: muscle to bone. Muscles work in antagonistic pairs.	ImatPath Biology key idea
+bio31-001	Key points: <b>Nerve signals</b>	• Resting potential about <b>−70 mV</b>: pump (3 Na<sup>+</sup> out, 2 K<sup>+</sup> in) and K<sup>+</sup> leaking out.<br>• Action potential: <b>Na<sup>+</sup> in</b> (depolarisation), then <b>K<sup>+</sup> out</b> (repolarisation). <b>All-or-nothing</b>. Myelin gives <b>saltatory conduction</b>.<br>• Synapse: <b>Ca<sup>2+</sup> in → exocytosis → receptors</b>. One way only.	ImatPath Biology summary
+bio31-002	Key points: <b>Control and senses</b>	• Reflex: receptor → sensory → relay → motor → effector.<br>• Cerebellum: coordination. Medulla: breathing and heart rate. Hypothalamus: homeostasis.<br>• Eye: cornea focuses most; <b>rods</b> dim light, <b>cones</b> colour. Near object: ciliary muscle contracts, lens fatter.<br>• Ear: eardrum → ossicles → oval window → <b>cochlea</b> → hair cells. Semicircular canals: balance.	ImatPath Biology summary
+bio31-003	Key points: <b>Movement</b>	• <b>Ligament</b>: bone to bone. <b>Tendon</b>: muscle to bone. Muscles work in antagonistic pairs.<br>• Sliding filaments: <b>A band constant</b>, I band and H zone shorten. <b>Ca<sup>2+</sup></b> and <b>ATP</b> are needed.	ImatPath Biology summary

@@ -1,0 +1,37 @@
+#separator:tab
+#html:true
+#notetype:Basic
+#deck:ImatPath::Biology::Circulation, blood & immunity
+#guid column:1
+#tags column:4
+bio33-026	<b>double circulation</b>: what is it?	Blood passes <b>twice</b> through the heart in one complete circuit: this is <b>double circulation</b>.	ImatPath Biology term
+bio33-027	<b>Systole</b>: what is it?	<b>Systole</b> means contraction and <b>diastole</b> relaxation.	ImatPath Biology term
+bio33-028	<b>pathogen</b>: what is it?	A <b>pathogen</b> is an organism or agent that causes disease.	ImatPath Biology term
+bio33-029	<b>antigen</b>: what is it?	An <b>antigen</b> is a molecule that the immune system recognises.	ImatPath Biology term
+bio33-030	<b>antibody</b>: what is it?	An <b>antibody</b> is a Y-shaped protein with <b>two heavy and two light chains</b>.	ImatPath Biology term
+bio33-031	<b>vaccine</b>: what is it?	A <b>vaccine</b> gives memory without the disease.	ImatPath Biology term
+bio33-003	<small>The heart and double circulation</small><br><b>Tricuspid</b><br><i>Between · Prevents blood going back into?</i>	<b>Between:</b> Right atrium and right ventricle<br><b>Prevents blood going back into:</b> Right atrium	ImatPath Biology recall
+bio33-004	<small>The heart and double circulation</small><br><b>Bicuspid (mitral)</b><br><i>Between · Prevents blood going back into?</i>	<b>Between:</b> Left atrium and left ventricle<br><b>Prevents blood going back into:</b> Left atrium	ImatPath Biology recall
+bio33-005	<small>The heart and double circulation</small><br><b>Semilunar</b><br><i>Between · Prevents blood going back into?</i>	<b>Between:</b> Ventricles and pulmonary artery / aorta<br><b>Prevents blood going back into:</b> Ventricles	ImatPath Biology recall
+bio33-006	<small>The cardiac cycle and its control</small><br><b>Atrial systole</b><br><i>What happens · Valves?</i>	<b>What happens:</b> Atria contract and top up the ventricles<br><b>Valves:</b> AV open, semilunar closed	ImatPath Biology recall
+bio33-007	<small>The cardiac cycle and its control</small><br><b>Ventricular systole</b><br><i>What happens · Valves?</i>	<b>What happens:</b> Ventricles contract; pressure rises and blood leaves<br><b>Valves:</b> <b>AV closed</b>, <b>semilunar open</b>	ImatPath Biology recall
+bio33-008	<small>The cardiac cycle and its control</small><br><b>Diastole</b><br><i>What happens · Valves?</i>	<b>What happens:</b> All chambers relax and refill<br><b>Valves:</b> <b>Semilunar closed</b>, AV open	ImatPath Biology recall
+bio33-009	<small>Blood vessels and tissue fluid</small><br><b>Wall</b><br><i>Artery · Capillary · Vein?</i>	<b>Artery:</b> Thick, muscle and elastic fibres<br><b>Capillary:</b> <b>One cell</b> thick<br><b>Vein:</b> Thinner	ImatPath Biology recall
+bio33-010	<small>Blood vessels and tissue fluid</small><br><b>Lumen</b><br><i>Artery · Capillary · Vein?</i>	<b>Artery:</b> Narrow<br><b>Capillary:</b> Very narrow<br><b>Vein:</b> Wide	ImatPath Biology recall
+bio33-011	<small>Blood vessels and tissue fluid</small><br><b>Pressure</b><br><i>Artery · Capillary · Vein?</i>	<b>Artery:</b> <b>High</b>, pulsing<br><b>Capillary:</b> Falling<br><b>Vein:</b> <b>Low</b>	ImatPath Biology recall
+bio33-012	<small>Blood vessels and tissue fluid</small><br><b>Valves</b><br><i>Artery · Capillary · Vein?</i>	<b>Artery:</b> No (except semilunar)<br><b>Capillary:</b> No<br><b>Vein:</b> <b>Yes</b>	ImatPath Biology recall
+bio33-013	<small>Blood and clotting</small><br><b>Plasma</b><br><i>Features · Function?</i>	<b>Features:</b> About 55%, mostly water<br><b>Function:</b> Carries nutrients, hormones, wastes, heat, CO<sub>2</sub>	ImatPath Biology recall
+bio33-014	<small>Blood and clotting</small><br><b>Red cells</b><br><i>Features · Function?</i>	<b>Features:</b> <b>No nucleus</b>, biconcave, haemoglobin; live about 120 days<br><b>Function:</b> Carry O<sub>2</sub>	ImatPath Biology recall
+bio33-015	<small>Blood and clotting</small><br><b>White cells</b><br><i>Features · Function?</i>	<b>Features:</b> Have nuclei<br><b>Function:</b> Defence	ImatPath Biology recall
+bio33-016	<small>Blood and clotting</small><br><b>Platelets</b><br><i>Features · Function?</i>	<b>Features:</b> Cell fragments<br><b>Function:</b> Clotting	ImatPath Biology recall
+bio33-017	<small>Adaptive immunity and vaccination</small><br><b>Mature in</b><br><i>B lymphocytes · T lymphocytes?</i>	<b>B lymphocytes:</b> <b>Bone marrow</b><br><b>T lymphocytes:</b> <b>Thymus</b>	ImatPath Biology recall
+bio33-018	<small>Adaptive immunity and vaccination</small><br><b>Immunity</b><br><i>B lymphocytes · T lymphocytes?</i>	<b>B lymphocytes:</b> <b>Humoral</b> (antibodies)<br><b>T lymphocytes:</b> <b>Cell-mediated</b>	ImatPath Biology recall
+bio33-019	<small>Adaptive immunity and vaccination</small><br><b>Types</b><br><i>B lymphocytes · T lymphocytes?</i>	<b>B lymphocytes:</b> <b>Plasma cells</b>, memory cells<br><b>T lymphocytes:</b> <b>Helper</b>, <b>cytotoxic</b>, memory cells	ImatPath Biology recall
+bio33-020	<small>Adaptive immunity and vaccination</small><br><b>Antibodies made by</b><br><i>Active immunity · Passive immunity?</i>	<b>Active immunity:</b> The person<br><b>Passive immunity:</b> Someone else	ImatPath Biology recall
+bio33-021	<small>Adaptive immunity and vaccination</small><br><b>Memory</b><br><i>Active immunity · Passive immunity?</i>	<b>Active immunity:</b> Yes, long lasting<br><b>Passive immunity:</b> No, short lasting	ImatPath Biology recall
+bio33-022	<small>Adaptive immunity and vaccination</small><br><b>Natural</b><br><i>Active immunity · Passive immunity?</i>	<b>Active immunity:</b> Infection<br><b>Passive immunity:</b> Placenta, breast milk	ImatPath Biology recall
+bio33-023	<small>Adaptive immunity and vaccination</small><br><b>Artificial</b><br><i>Active immunity · Passive immunity?</i>	<b>Active immunity:</b> Vaccination<br><b>Passive immunity:</b> Injected antibodies	ImatPath Biology recall
+bio33-024	<small>Blood groups and transplants</small><br><b>AB</b><br><i>Antigens on red cells · Antibodies in plasma · Can receive red cells from?</i>	<b>Antigens on red cells:</b> A and B<br><b>Antibodies in plasma:</b> none<br><b>Can receive red cells from:</b> <b>All</b> (universal recipient)	ImatPath Biology recall
+bio33-032	<small>Innate immunity</small><br><b>Inflammation</b>	<b>histamine</b> widens vessels and makes them leaky, so more white cells arrive (red, warm, swollen, painful).	ImatPath Biology key idea
+bio33-001	Key points: <b>Heart and vessels</b>	• Double circulation; left ventricle thickest.<br>• SA node → atria → AV node (delay) → bundle of His → Purkinje fibres.<br>• Cardiac output = rate × stroke volume.<br>• Tissue fluid: <b>hydrostatic</b> pressure pushes out, <b>oncotic</b> pressure draws back; lymph collects the rest.	ImatPath Biology summary
+bio33-002	Key points: <b>Blood and defence</b>	• Thrombin turns <b>fibrinogen into fibrin</b>.<br>• Innate: fast, non-specific. Adaptive: specific, with memory.<br>• B cells: antibodies. Helper T cells coordinate; cytotoxic T cells kill.	ImatPath Biology summary
