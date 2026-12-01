@@ -1,0 +1,73 @@
+/* Minimal look shared by admin.html and partner.html (loaded after each page's own styles). No pixel fonts. */
+:root{--ink:#1F1D2B;--text:#1F1D2B;--soft:#74718A;--line:#E8E7EE;--bg:#F7F7FA;--grape:#6C3BFF;--lav:#F1ECFF;--green:#157F4A;--card:#fff}
+body{background:var(--bg);color:var(--ink);font:14.5px/1.5 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand b{font-family:Figtree,system-ui,sans-serif;letter-spacing:-.02em}
+h1{font-size:1.5rem;font-weight:700}
+h3{font-size:.95rem!important;font-weight:700!important}
+.sub{color:var(--soft);font-size:.82rem}
+
+/* controls */
+button,select,input{border:1px solid var(--line);border-radius:8px;padding:7px 12px;font:600 .86rem Figtree,sans-serif;background:#fff;color:var(--ink);transition:background .15s,border-color .15s}
+button:hover{border-color:#cfcde0;background:#FBFAFF}
+.btn-sun{background:var(--grape);border-color:var(--grape);color:#fff;font-weight:700}
+.btn-sun:hover{background:#5B2BEE;border-color:#5B2BEE}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--grape);outline-offset:2px}
+.seg button{border:1px solid var(--line);background:#fff;font-weight:600;border-radius:7px;padding:4px 10px}
+.seg button[aria-pressed=true]{background:var(--lav);border-color:#D9CCFF;color:var(--grape)}
+
+/* sidebar / header: light, quiet */
+aside{background:#fff;color:var(--ink);border-right:1px solid var(--line)}
+header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+header button{color:var(--ink);border-color:var(--line);background:#fff}
+.brand img{background:var(--lav)}
+.brand b{font-size:1.05rem;font-weight:700}
+.brand span{font:600 .62rem Figtree,sans-serif;letter-spacing:.08em;color:var(--grape)}
+nav button{color:var(--soft);border:0;border-radius:8px;font-weight:600;font-size:.9rem;padding:8px 11px}
+nav button:hover{background:var(--bg);color:var(--ink)}
+nav button[aria-selected=true]{background:var(--lav);color:var(--grape);border:0}
+nav em{background:var(--bg);color:var(--soft);font-weight:600}
+nav button[aria-selected=true] em{background:#fff;color:var(--grape)}
+.back{color:var(--soft);font-weight:600}
+
+/* cards: thin border, no shadow, no coloured bars */
+.k,.link{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:none;padding:16px 18px}
+.k:before{display:none}
+.k>span,.link small{font:600 .76rem Figtree,sans-serif;letter-spacing:0;text-transform:none;color:var(--soft)}
+.k b{font:700 1.75rem/1.2 Figtree,sans-serif;letter-spacing:-.02em;margin:4px 0 2px}
+.k small{font-size:.8rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.big{font:700 1.4rem Figtree,sans-serif;letter-spacing:-.02em}
+.link{margin:16px 0}
+.link code{background:var(--bg);border:1px solid var(--line);border-radius:8px;font-weight:600;font-size:.95rem}
+.say{background:var(--lav);font-weight:600;border-radius:8px}
+
+/* charts */
+.bars{border-bottom:1px solid var(--line)}
+.bars i:before{background:#9B7CFF;border-radius:4px 4px 0 0}
+.bars i:hover:before{background:var(--grape)}
+.bars i[data-z]:before{background:var(--line)}
+.meter{height:6px;background:var(--bg)}
+.meter i{background:var(--grape);opacity:.85}
+.row div{font-weight:600}
+.ev i{opacity:.8}
+
+/* tables */
+table{font-size:.84rem}
+th{font-weight:600;color:var(--soft);font-size:.76rem;border-bottom:1px solid var(--line);padding:9px 10px}
+th button{font-weight:600;color:var(--soft)}
+td{border-bottom:1px solid #F0EFF5}
+tr[data-email]:hover{background:var(--bg)}
+.av{background:var(--lav);color:var(--grape)}
+.tag{font-weight:600;font-size:.72rem;background:var(--bg);color:var(--soft);border:1px solid var(--line)}
+.tag.ok{background:#EAF7F0;color:var(--green);border-color:#CFEBDC}
+.tag.bad{background:#FDEEF1;color:#B3133A;border-color:#F7D3DB}
+.tag.free{background:var(--lav);color:var(--grape);border-color:#E1D6FF}
+.tag.wait{background:#FFF7E0;color:#8A5A00;border-color:#F5E6B8}
+
+/* drawer */
+.drawer{border-left:1px solid var(--line);box-shadow:-8px 0 30px rgba(31,29,43,.08)}
+.facts div{border:1px solid var(--line);border-radius:10px}
+.facts b{font:700 1.2rem Figtree,sans-serif}
+.shade{background:rgba(31,29,43,.3)}
+.kv{border-bottom:1px solid #F0EFF5}
+.yes li::marker{color:var(--green)}
