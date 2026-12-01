@@ -115,6 +115,7 @@ tr[data-email]{cursor:pointer}tr[data-email]:hover{background:var(--lav)}
     <button role="tab" data-tab="students" aria-selected="false">Students <em id="nStudents"></em></button>
     <button role="tab" data-tab="sales" aria-selected="false">Sales <em id="nSales"></em></button>
     <button role="tab" data-tab="study" aria-selected="false">Study</button>
+    <button role="tab" data-tab="partners" aria-selected="false">Partners</button>
   </nav>
   <a class="back" href="dashboard.html">← Back to the app</a>
 </aside>
@@ -163,6 +164,10 @@ tr[data-email]{cursor:pointer}tr[data-email]:hover{background:var(--lav)}
         <div class="box scroll"><h3>Who has access</h3><div id="access"></div></div>
         <div class="box scroll"><h3>Discount codes used</h3><div id="codes"></div></div>
       </div>
+    </section>
+
+    <section id="t-partners" hidden>
+      <div class="box"><h3>Partners</h3><div class="sub">Personal links, sales brought in and commission. Payable = sales older than 7 days (refund window). To record a payout, tell Claude the partner, amount and date.</div><div class="scroll" id="partners"></div></div>
     </section>
 
     <section id="t-study" hidden>
@@ -346,8 +351,13 @@ tr[data-email]{cursor:pointer}tr[data-email]:hover{background:var(--lav)}
     $('fb').innerHTML=table(['Date','Email','Rating','Comment'],(D.feedback||[]).map(function(x){return [esc(day(x.at)),esc(x.email||'—'),esc(x.rating),'<span style="white-space:normal">'+esc(x.comment||'')+'</span>']}),'No feedback yet.');
   }
 
+  function partners(P){
+    $('partners').innerHTML=table(['Partner','Link','Clicks','Sign-ups','Sales','Earned','Payable','Pending','Paid','To pay','PayPal'],(P||[]).map(function(p){
+      return [esc(p.name)+' <span class="tag">'+Math.round(p.rate*100)+'%</span>','imatpath.pages.dev/?ref='+esc(p.code),+p.clicks,+p.signups,+p.sales,esc(money(p.earned)),esc(money(p.payable)),esc(money(p.pending)),esc(money(p.paid_out)),'<b>'+esc(money(p.balance))+'</b>',esc(p.paypal||'—')];
+    }),'No partner yet.');
+  }
   /* ---------- page ---------- */
-  var TITLES={overview:'Overview',students:'Students',sales:'Sales',study:'Study activity'};
+  var TITLES={overview:'Overview',students:'Students',sales:'Sales',study:'Study activity',partners:'Partners'};
   function show(tab){
     if(!TITLES[tab])tab='overview';
     Object.keys(TITLES).forEach(function(k){$('t-'+k).hidden=k!==tab});
@@ -359,7 +369,7 @@ tr[data-email]{cursor:pointer}tr[data-email]:hover{background:var(--lav)}
     D=data;
     $('when').textContent='Updated '+when(D.generated_at)+' (Algiers time). Your own account is not counted.';
     $('nStudents').textContent=D.users.total;$('nSales').textContent=D.sales.orders;
-    overview();people();sales();study();
+    overview();people();sales();study();partners(data.partners);
     $('msg').hidden=true;$('app').hidden=false;
   }
   async function load(){
@@ -369,6 +379,8 @@ tr[data-email]{cursor:pointer}tr[data-email]:hover{background:var(--lav)}
     var r=await A.client.rpc('admin_dashboard');
     $('re').disabled=false;
     if(r.error){$('app').hidden=true;$('msg').hidden=false;$('msg').textContent=r.error.code==='42501'?'This page is for the site owner only. Sign in with the owner account.':'Could not load the numbers. Press Refresh.';return;}
+    var pr=await A.client.rpc('admin_partners');
+    r.data.partners=pr.error?[]:pr.data;
     render(r.data);
   }
   document.querySelector('nav').onclick=function(e){var b=e.target.closest('button');if(b){show(b.dataset.tab);window.scrollTo(0,0)}};

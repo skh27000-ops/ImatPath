@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partner dashboard — ImatPath</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600;700;800&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1B1340;--grape:#6C3BFF;--sun:#FFC83D;--coral:#FF5C7A;--mint:#2BD4A4;--sky:#4CC3F7;--green:#157F4A;--line:#ECE9F3;--lav:#EDE6FF;--bg:#FAF8FF;--soft:#6A6485}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:15px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;margin:0}
+button,input{font:700 .9rem Figtree,sans-serif;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:8px 14px;background:#fff;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--grape);outline-offset:2px}
+.btn-sun{background:var(--sun);font-weight:800}
+header{background:var(--ink);color:#fff}
+.bar{max-width:1080px;margin:0 auto;padding:14px clamp(14px,3vw,28px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:50%}
+.brand b{font:800 1.2rem 'Bricolage Grotesque';letter-spacing:-.04em;display:block;line-height:1.1}
+.brand span{font:700 .55rem Silkscreen,monospace;color:var(--sun)}
+header button{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+main{max-width:1080px;margin:0 auto;padding:26px clamp(14px,3vw,28px) 70px}
+h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800}
+.sub{color:var(--soft);font-size:.86rem}
+.link{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:14px 16px;margin:18px 0}
+.link small{font:700 .6rem Silkscreen,monospace;color:var(--soft);text-transform:uppercase;width:100%}
+.link code{flex:1;min-width:200px;font:700 1rem Figtree;overflow-wrap:anywhere;background:var(--lav);border-radius:10px;padding:9px 12px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:14px}
+.k{background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:14px 16px;position:relative;overflow:hidden}
+.k:before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--c,var(--grape))}
+.k>span{font:700 .6rem Silkscreen,monospace;text-transform:uppercase;color:var(--soft)}
+.k b{display:block;font:800 2rem/1.1 'Bricolage Grotesque';letter-spacing:-.04em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.k small{color:var(--soft)}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0;margin-bottom:14px}
+.box h3{font-size:1.08rem;font-weight:800;margin-bottom:4px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);padding:5px 11px;font-size:.8rem;border-radius:99px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--grape);border-color:var(--grape);color:#fff}
+.big{font:800 1.6rem 'Bricolage Grotesque';font-variant-numeric:tabular-nums;margin:10px 0 4px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:130px;margin-top:6px}
+.bars i{flex:1;background:var(--grape);border-radius:4px 4px 0 0;height:max(var(--h),3px);min-width:3px}
+.bars i[data-z]{background:var(--line)}
+.ax{display:flex;justify-content:space-between;color:var(--soft);font-size:.74rem;margin-top:4px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.86rem;white-space:nowrap}
+th{text-align:left;font-weight:800;padding:9px 10px;border-bottom:2px solid var(--ink)}
+td{padding:10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-weight:800;font-size:.74rem;background:var(--line)}
+.tag.ok{background:#DDF5E8;color:var(--green)}.tag.wait{background:#FFF1CC;color:#8A5A00}
+.empty{color:var(--soft);padding:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.grid .box{margin:0}
+.box ul{margin:8px 0 0;padding-left:20px}.box li{margin:4px 0}
+.yes li::marker{color:var(--green)}.no li::marker{color:#B3133A}
+.pp{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pp input{flex:1;min-width:220px;font-weight:600}
+.pill{display:inline-block;background:var(--lav);border-radius:10px;padding:2px 9px;font-weight:700}
+.say{background:var(--lav);border-radius:12px;padding:10px 13px;margin-top:8px;font-weight:600}
+.how{margin:0;padding-left:20px;color:var(--soft);font-size:.88rem}.how li{margin:4px 0}
+#msg{padding:70px 20px;font-weight:700;text-align:center}
+#msg a{color:var(--grape)}
+@media(max-width:640px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.k b{font-size:1.5rem}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+</head><body>
+<header><div class="bar">
+  <div class="brand"><img src="assets/logo/pip.svg" alt=""><div><b>ImatPath</b><span>PARTNER</span></div></div>
+  <button id="out" type="button" hidden>Sign out</button>
+</div></header>
+<main>
+  <div id="msg" role="status">Loading…</div>
+  <div id="app" hidden>
+    <h1 id="hi"></h1>
+    <div class="sub" id="when"></div>
+
+    <div class="link">
+      <small>Your personal link</small>
+      <code id="url"></code>
+      <button id="copy" type="button" class="btn-sun">Copy link</button>
+    </div>
+
+    <div class="kp" id="money"></div>
+    <div class="kp" id="funnel"></div>
+
+    <div class="box">
+      <div class="head"><h3>Last 30 days</h3><div class="seg" id="metric"></div></div>
+      <div class="big" id="big"></div>
+      <div class="bars" id="bars"></div><div class="ax" id="ax"></div>
+    </div>
+
+    <div class="box"><h3>Your sales</h3><div class="sub">Buyers are partly hidden for their privacy.</div><div class="scroll" id="sales"></div></div>
+    <div class="box"><h3>Payouts</h3><div class="scroll" id="payouts"></div></div>
+
+    <div class="box"><h3>Where to send your money</h3><div class="sub">Your PayPal email. Payouts go here every week.</div>
+      <div class="pp"><input id="pp" type="email" placeholder="your-paypal@email.com" aria-label="PayPal email" autocomplete="email"><button id="ppSave" type="button" class="btn-sun">Save</button></div>
+      <div class="sub" id="ppMsg" role="status"></div></div>
+
+    <div class="box"><h3>How it works</h3>
+      <ul class="how">
+        <li>You earn <b id="rate"></b> of what each student you bring pays, after any refund.</li>
+        <li>A sale becomes <b>payable</b> after 7 days, once the student's refund window has closed.</li>
+        <li>Payouts are sent every week by PayPal for all payable sales.</li>
+        <li>Example: a student pays €39.50, you earn <b>€7.90</b>.</li>
+        <li>A student counts for you if they open an account from your link within 30 days of their first click, on the same device.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="guide" hidden>
+    <h2 style="font-size:1.5rem;margin:26px 0 12px">Everything you need for the video</h2>
+    <div class="grid">
+      <div class="box"><h3>What ImatPath is</h3>
+        <p style="margin:6px 0 0">An online platform to prepare for the <b>IMAT</b>, the entrance exam for medicine taught in English at Italian public universities. Made for students preparing the IMAT 2027.</p>
+        <div class="say">Say “platform”, not “website”.</div></div>
+      <div class="box"><h3>What's inside</h3><ul>
+        <li>4,000+ practice questions with worked solutions</li>
+        <li>Flashcards with spaced repetition</li>
+        <li>Timed mock exams: 60 questions, 100 minutes, built like the real IMAT</li>
+        <li>Lessons in biology, chemistry, physics and maths, with downloadable PDFs</li>
+        <li>A syllabus checklist and progress analytics</li></ul></div>
+      <div class="box"><h3>Price and free things</h3><ul>
+        <li>Self-Study plan: <b>€39.50</b>, one-time payment</li>
+        <li>7-day refund</li>
+        <li>Free: past papers and a guide to studying medicine in Italy</li>
+        <li>No discount codes. Your personal link is the only way to be credited.</li></ul></div>
+      <div class="box"><h3>Facts you can use</h3><ul>
+        <li>17 public universities</li>
+        <li>Tuition from €156 to about €4,500 a year, depending on family income</li>
+        <li>One entrance exam: the IMAT</li></ul>
+        <div class="sub" style="margin-top:8px">Please use only these numbers.</div></div>
+      <div class="box yes"><h3>Do</h3><ul>
+        <li>Speak in simple English</li>
+        <li>Show the platform on screen: questions, flashcards, a mock exam</li>
+        <li>Tell people to click your link, or to comment for it if the DM is set up</li>
+        <li>Send me the edited video for approval before you post</li></ul></div>
+      <div class="box no"><h3>Don't</h3><ul>
+        <li>Promise admission, a score or a result</li>
+        <li>Invent numbers, rankings or testimonials</li>
+        <li>Say “discount” or give a code</li>
+        <li>Post before I have approved the video</li></ul></div>
+      <div class="box"><h3>Video structure</h3><ul>
+        <li><b>Hook:</b> “Want to study medicine in Italy but don't know where to start?”</li>
+        <li><b>Problem:</b> information and practice material are scattered everywhere</li>
+        <li><b>Solution:</b> show ImatPath on screen, two or three features</li>
+        <li><b>End:</b> “Link in the description”, with your personal link</li></ul></div>
+      <div class="box"><h3>The deal</h3><ul>
+        <li>Collab post on both accounts, edited by you, approved by me</li>
+        <li><b id="rate2"></b> of every sale from your link, after refunds</li>
+        <li>Paid weekly by PayPal for sales older than 7 days</li>
+        <li>You can check every number on this page, any time</li></ul>
+        <div class="sub" style="margin-top:8px">Questions? Message me on Instagram.</div></div>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)},D=null,metric='clicks',TZ='Africa/Algiers';
+  var METRICS=[['clicks','Clicks'],['signups','Sign-ups'],['sales','Sales']];
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function money(c){return new Intl.NumberFormat('en-GB',{style:'currency',currency:'EUR'}).format((c||0)/100)}
+  function day(t){return new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:TZ})}
+  function short(t){return new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:TZ})}
+  function cards(id,list){$(id).innerHTML=list.map(function(x){return '<div class="k" style="--c:var(--'+x[3]+')"><span>'+x[0]+'</span><b>'+esc(x[1])+'</b><small>'+x[2]+'</small></div>'}).join('')}
+  function table(head,rows,empty){return rows.length?'<table><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>':'<div class="empty">'+empty+'</div>'}
+  function trend(){
+    var d=D.daily||[],vals=d.map(function(x){return +x[metric]||0}),max=Math.max.apply(null,vals.concat([1])),sum=vals.reduce(function(a,b){return a+b},0);
+    var label=METRICS.filter(function(m){return m[0]===metric})[0][1];
+    $('big').textContent=sum+' '+label.toLowerCase();
+    $('bars').innerHTML=d.map(function(x,i){return '<i'+(vals[i]?'':' data-z')+' style="--h:'+Math.round(vals[i]/max*100)+'%" title="'+esc(short(x.day))+' · '+label+': '+vals[i]+'"></i>'}).join('');
+    $('ax').innerHTML=d.length?'<span>'+short(d[0].day)+'</span><span>today</span>':'';
+    $('metric').innerHTML=METRICS.map(function(m){return '<button type="button" data-v="'+m[0]+'" aria-pressed="'+(m[0]===metric)+'">'+m[1]+'</button>'}).join('');
+  }
+  function render(data){
+    D=data;
+    $('hi').textContent='Hi '+D.name+' 👋';
+    $('when').textContent='Updated '+new Date(D.generated_at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:TZ})+' (Algiers time)';
+    $('url').textContent='https://imatpath.pages.dev/?ref='+D.code;
+    $('rate').textContent=$('rate2').textContent=Math.round(D.rate*100)+'%';$('guide').hidden=false;$('pp').value=D.paypal||'';
+    cards('money',[
+      ['To be paid',money(D.balance),'payable and not yet paid','mint'],
+      ['Pending',money(D.pending),'sales still in the 7-day refund window','sun'],
+      ['Paid so far',money(D.paid_out),'sent by PayPal','sky'],
+      ['Total earned',money(D.earned),D.sales+' sale'+(D.sales===1?'':'s')+(D.refunded?' · '+D.refunded+' refunded':''),'grape']
+    ]);
+    cards('funnel',[
+      ['Clicks',D.clicks,D.clicks_7+' in the last 7 days','sky'],
+      ['Sign-ups',D.signups,D.signups_7+' in the last 7 days','coral'],
+      ['Sales',D.sales,D.clicks?(Math.round(D.sales/D.clicks*1000)/10)+'% of clicks':'—','mint']
+    ]);
+    trend();
+    $('sales').innerHTML=table(['Date','Student','Paid','Your share','Status'],(D.recent||[]).map(function(s){
+      return [esc(day(s.at)),esc(s.who),esc(money(s.amount)),'<b>'+esc(money(s.commission))+'</b>','<span class="tag '+(s.status==='payable'?'ok':'wait')+'">'+(s.status==='payable'?'payable':'in refund window')+'</span>'];
+    }),'No sale yet. Share your link and it will show up here.');
+    $('payouts').innerHTML=table(['Date','Amount','Method','Note'],(D.payouts||[]).map(function(p){return [esc(day(p.at)),'<b>'+esc(money(p.amount))+'</b>',esc(p.method),esc(p.note||'')]}),'No payout yet.');
+    $('msg').hidden=true;$('app').hidden=false;
+  }
+  function fail(html){$('app').hidden=true;$('msg').hidden=false;$('msg').innerHTML=html}
+  async function load(){
+    var A=window.ImatAuth,session=A&&await A.getSession();
+    if(!session){fail('Please <a href="auth.html?login=true">sign in</a> with your partner email, then open this page again.');return;}
+    $('out').hidden=false;
+    var r=await A.client.rpc('partner_dashboard');
+    if(r.error){fail(r.error.code==='42501'?'This page is for ImatPath partners. Sign in with the email address we have for you, or <a href="mailto:imatpathpro@gmail.com">contact us</a>.':'Could not load your numbers. Reload the page in a moment.');return;}
+    render(r.data);
+  }
+  $('metric').onclick=function(e){var b=e.target.closest('button');if(b&&D){metric=b.dataset.v;trend()}};
+  $('copy').onclick=function(){
+    var t=$('url').textContent,b=$('copy');
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied ✓'},function(){var r=document.createRange();r.selectNode($('url'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Select and copy'});
+    setTimeout(function(){b.textContent='Copy link'},2000);
+  };
+  $('out').onclick=async function(){try{await window.ImatAuth.signOut()}catch(e){}location.replace('index.html')};
+  $('ppSave').onclick=async function(){
+    var v=$('pp').value.trim(),m=$('ppMsg');
+    if(v&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){m.textContent='That email does not look right.';return}
+    $('ppSave').disabled=true;
+    var r=await window.ImatAuth.client.rpc('set_partner_paypal',{p_email:v});
+    $('ppSave').disabled=false;
+    m.textContent=r.error?'Could not save. Try again.':(v?'Saved ✓':'Removed');
+  };
+  window.renderPartner=render;
+  if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))load();else $('msg').textContent='Preview: no data here.';
+})();
+</script></body></html>
