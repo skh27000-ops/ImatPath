@@ -202,7 +202,8 @@ td{padding:10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular
     var A=window.ImatAuth,session=A&&await A.getSession();
     if(!session){fail('Please <a href="auth.html?login=true">sign in</a> with your partner email, then open this page again.');return;}
     $('out').hidden=false;
-    var r=await A.client.rpc('partner_dashboard');
+    var q=/[?&]code=([A-Za-z0-9_-]{2,32})/.exec(location.search);   // owner only: view a partner's page
+    var r=await A.client.rpc('partner_dashboard',q?{p_code:q[1].toLowerCase()}:{});
     if(r.error){fail(r.error.code==='42501'?'This page is for ImatPath partners. Sign in with the email address we have for you, or <a href="mailto:imatpathpro@gmail.com">contact us</a>.':'Could not load your numbers. Reload the page in a moment.');return;}
     render(r.data);
   }
