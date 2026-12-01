@@ -6,106 +6,361 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600;700;800&family=Silkscreen&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1B1340;--grape:#6C3BFF;--sun:#FFC83D;--coral:#FF5C7A;--green:#157F4A;--line:#ECE9F3;--lav:#EDE6FF}
+:root{--ink:#1B1340;--grape:#6C3BFF;--sun:#FFC83D;--coral:#FF5C7A;--mint:#2BD4A4;--sky:#4CC3F7;--green:#157F4A;--line:#ECE9F3;--lav:#EDE6FF;--bg:#FAF8FF;--soft:#6A6485}
 *{box-sizing:border-box}html,body{margin:0}
-body{font:15px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);background:#FFFDF9}
-.w{max-width:1140px;margin:auto;padding:24px 16px 70px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
-h1{font:800 1.9rem 'Bricolage Grotesque';letter-spacing:-.04em;margin:0}
-h2{font:800 1.2rem 'Bricolage Grotesque';letter-spacing:-.02em;margin:34px 0 12px}
-.sub{opacity:.65;font-size:.85rem}
-button,select,input{font:600 .9rem Figtree,sans-serif;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:9px 14px;background:#fff}
-button{cursor:pointer;background:var(--sun);font-weight:800}
-.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.k{background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:14px 16px}
-.k span{font:700 .6rem Silkscreen,monospace;color:var(--grape);text-transform:uppercase}
-.k b{display:block;font:800 2rem/1.1 'Bricolage Grotesque';letter-spacing:-.04em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
-.k small{opacity:.65}
-.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
-.bars{display:flex;align-items:flex-end;gap:3px;height:110px;margin:10px 0 4px}
-.bars i{flex:1;background:var(--grape);border-radius:4px 4px 0 0;min-height:2px}
-.bars i[data-z]{background:var(--line)}
-.ax{display:flex;justify-content:space-between;font-size:.75rem;opacity:.6}
+body{font:15px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;margin:0}
+button,select,input{font:600 .9rem Figtree,sans-serif;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:8px 13px;background:#fff}
+button{cursor:pointer;font-weight:800}
+button:focus-visible,input:focus-visible,select:focus-visible,tr[tabindex]:focus-visible{outline:3px solid var(--grape);outline-offset:2px}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+aside{background:var(--ink);color:#fff;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 6px 18px}
+.brand img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:50%}
+.brand b{font:800 1.25rem 'Bricolage Grotesque';letter-spacing:-.04em;display:block;line-height:1.1}
+.brand span{font:700 .55rem Silkscreen,monospace;color:var(--sun)}
+nav{display:flex;flex-direction:column;gap:6px}
+nav button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:transparent;border:2px solid transparent;color:#D9D3F2;padding:10px 12px;font-size:.95rem;white-space:nowrap}
+nav button:hover{background:rgba(255,255,255,.08)}
+nav button[aria-selected=true]{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+nav em{font:800 .72rem Figtree;font-style:normal;background:rgba(255,255,255,.16);border-radius:99px;padding:1px 8px}
+nav button[aria-selected=true] em{background:rgba(27,19,64,.14)}
+.back{margin-top:auto;color:#D9D3F2;font-weight:700;font-size:.85rem;text-decoration:none;padding:0 8px}
+main{padding:26px clamp(14px,3vw,34px) 70px;max-width:1280px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:2rem;font-weight:800}
+.sub{color:var(--soft);font-size:.84rem}
+.btn-sun{background:var(--sun)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:14px}
+.k{background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:14px 16px;position:relative;overflow:hidden}
+.k:before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--c,var(--grape))}
+.k>span{font:700 .6rem Silkscreen,monospace;text-transform:uppercase;color:var(--soft)}
+.k b{display:block;font:800 2.1rem/1.1 'Bricolage Grotesque';letter-spacing:-.04em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.k small{color:var(--soft)}
+.up{color:var(--green);font-weight:800}.down{color:#B3133A;font-weight:800}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0;margin-bottom:14px}
+.box h3{font-size:1.08rem;font-weight:800;margin-bottom:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.wide{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);padding:5px 11px;font-size:.8rem;border-radius:99px}
+.seg button[aria-pressed=true]{background:var(--grape);border-color:var(--grape);color:#fff}
+.big{font:800 1.7rem 'Bricolage Grotesque';font-variant-numeric:tabular-nums;margin-top:10px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:190px;margin:8px 0 4px;border-bottom:2px solid var(--line)}
+.bars i{flex:1;height:100%;display:flex;align-items:flex-end;cursor:default}
+.bars i:before{content:"";width:100%;height:var(--h);min-height:2px;border-radius:5px 5px 0 0;background:var(--grape)}
+.bars i[data-z]:before{background:var(--line)}
+.bars i:hover:before{background:var(--coral)}
+.ax{display:flex;justify-content:space-between;font-size:.75rem;color:var(--soft)}
+.row{margin:11px 0}
+.row div{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:.87rem}
+.row div span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row div span:last-child{white-space:nowrap;color:var(--soft)}
+.meter{height:9px;background:var(--line);border-radius:99px;margin-top:4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--c,var(--grape));border-radius:99px}
+.feed{max-height:430px;overflow-y:auto;margin-top:8px}
+.ev{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:flex-start;width:100%}
+.ev i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--c)}
+.ev p{margin:0;font-size:.87rem;overflow-wrap:anywhere}
+.ev small{color:var(--soft);display:block}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.86rem;white-space:nowrap}
-th{text-align:left;font-weight:800;padding:8px 10px;border-bottom:2px solid var(--ink)}
-td{padding:8px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:800;padding:9px 10px;border-bottom:2px solid var(--ink)}
+th button{border:0;background:none;padding:0;font:inherit;border-radius:4px}
+td{padding:10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;vertical-align:middle}
+tr[data-email]{cursor:pointer}tr[data-email]:hover{background:var(--lav)}
+.who{display:flex;align-items:center;gap:10px}
+.av{flex:none;width:32px;height:32px;border-radius:50%;background:var(--lav);color:var(--grape);display:grid;place-items:center;font-weight:800}
+.who small{display:block;color:var(--soft)}
 .tag{display:inline-block;padding:2px 9px;border-radius:99px;font-weight:800;font-size:.74rem;background:var(--line)}
 .tag.ok{background:#DDF5E8;color:var(--green)}.tag.bad{background:#FFE3E8;color:#B3133A}.tag.free{background:var(--lav);color:var(--grape)}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.tools input{flex:1;min-width:180px}
-.empty{opacity:.6;padding:10px 0}
-#msg{padding:40px 0;font-weight:700}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.tools input{flex:1;min-width:200px}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+.empty{color:var(--soft);padding:12px 0}
+#msg{padding:60px 20px;font-weight:700;text-align:center}
+.shade{position:fixed;inset:0;background:rgba(27,19,64,.45);z-index:5}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(500px,100%);background:#fff;z-index:6;overflow-y:auto;padding:22px;border-left:2px solid var(--ink)}
+.drawer h2{font-size:1.4rem;font-weight:800;overflow-wrap:anywhere}
+.drawer h3{font-size:1rem;margin:22px 0 6px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.facts div{border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+.facts b{display:block;font:800 1.3rem 'Bricolage Grotesque'}
+.facts span{font-size:.74rem;color:var(--soft)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.87rem}
+.kv span:first-child{color:var(--soft)}.kv span:last-child{text-align:right;overflow-wrap:anywhere}
+@media(max-width:900px){
+  .layout{display:block}
+  aside{position:sticky;height:auto;z-index:4;padding:10px;gap:8px}
+  .brand{padding:0 4px}.back{display:none}
+  nav{flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:2px}
+  nav button{flex:1;justify-content:center;padding:8px 6px;font-size:.85rem}
+  nav em{display:none}
+  .brand img{width:32px;height:32px}.brand span{display:none}
+  .kp{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .k b{font-size:1.6rem}
+  .wide{grid-template-columns:minmax(0,1fr)}
+  .two{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
-</head><body><div class="w">
-<header><div><h1>ImatPath admin</h1><div class="sub" id="when"></div></div><button id="re" type="button">Refresh</button></header>
-<div id="msg" role="status">Loading…</div>
-<main id="app" hidden>
-  <h2>Visitors</h2><div class="kp" id="kv"></div>
-  <h2>Sales</h2><div class="kp" id="ks"></div>
-  <h2>Last 30 days</h2><div class="two" id="ch"></div>
-  <h2>Orders</h2><div class="box scroll" id="orders"></div>
-  <h2>Study activity</h2><div class="kp" id="kst"></div>
-  <div class="two" style="margin-top:12px"><div class="box scroll" id="topdocs"></div><div class="box scroll" id="fb"></div></div>
-  <h2>Accounts</h2>
-  <div class="box">
-    <div class="tools"><input id="q" type="search" placeholder="Search name or email" aria-label="Search accounts">
-      <select id="f" aria-label="Filter accounts"><option value="all">All accounts</option><option value="today">Seen today</option><option value="buy">With access</option><option value="no">Without access</option><option value="idle">Never answered a question</option></select></div>
-    <div class="sub" id="count"></div><div class="scroll" id="people"></div>
+</head><body>
+<div class="layout">
+<aside>
+  <div class="brand"><img src="assets/logo/pip.svg" alt=""><div><b>ImatPath</b><span>ADMIN</span></div></div>
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button role="tab" data-tab="students" aria-selected="false">Students <em id="nStudents"></em></button>
+    <button role="tab" data-tab="sales" aria-selected="false">Sales <em id="nSales"></em></button>
+    <button role="tab" data-tab="study" aria-selected="false">Study</button>
+  </nav>
+  <a class="back" href="dashboard.html">← Back to the app</a>
+</aside>
+<main>
+  <div class="top"><div><h1 id="title">Overview</h1><div class="sub" id="when"></div></div><button id="re" type="button" class="btn-sun">Refresh</button></div>
+  <div id="msg" role="status">Loading…</div>
+  <div id="app" hidden>
+
+    <section id="t-overview">
+      <div class="kp" id="kv"></div>
+      <div class="two wide">
+        <div class="box">
+          <div class="head"><h3>Trend</h3><div class="seg" id="metric"></div></div>
+          <div class="head"><div class="big" id="big"></div><div class="seg" id="range"></div></div>
+          <div class="bars" id="bars"></div><div class="ax" id="ax"></div>
+          <div class="sub" id="note"></div>
+        </div>
+        <div class="box"><h3>Recent activity</h3><div class="feed" id="feed"></div></div>
+      </div>
+      <div class="two">
+        <div class="box"><h3>From account to sale</h3><div class="sub">Share of all accounts reaching each step.</div><div id="funnel"></div></div>
+        <div class="box"><h3>Accounts</h3><div id="health"></div></div>
+      </div>
+    </section>
+
+    <section id="t-students" hidden>
+      <div class="box">
+        <div class="tools">
+          <input id="q" type="search" placeholder="Search name or email" aria-label="Search students">
+          <select id="f" aria-label="Filter students">
+            <option value="all">All accounts</option><option value="today">Seen today</option><option value="week">Seen in 7 days</option>
+            <option value="new">Joined in 7 days</option><option value="buy">With access</option><option value="no">Without access</option>
+            <option value="hot">Active, not buying</option><option value="idle">Never answered a question</option><option value="unconf">Email not confirmed</option>
+          </select>
+          <button id="csv" type="button">Export CSV</button>
+        </div>
+        <div class="sub" id="count"></div><div class="scroll" id="people"></div>
+        <div class="pager"><button id="prev" type="button">Previous</button><span class="sub" id="page"></span><button id="next" type="button">Next</button></div>
+      </div>
+    </section>
+
+    <section id="t-sales" hidden>
+      <div class="kp" id="ks"></div>
+      <div class="box"><h3>Orders</h3><div class="scroll" id="orders"></div></div>
+      <div class="two">
+        <div class="box scroll"><h3>Who has access</h3><div id="access"></div></div>
+        <div class="box scroll"><h3>Discount codes used</h3><div id="codes"></div></div>
+      </div>
+    </section>
+
+    <section id="t-study" hidden>
+      <div class="kp" id="kst"></div>
+      <div class="two">
+        <div class="box"><h3>Most opened documents</h3><div class="sub">Number of students who opened each one.</div><div id="topdocs"></div></div>
+        <div>
+          <div class="box"><h3>Documents opened by subject</h3><div id="subjects"></div></div>
+          <div class="box scroll"><h3>Best mock scores</h3><div id="best"></div></div>
+        </div>
+      </div>
+      <div class="box scroll"><h3>Feedback</h3><div id="fb"></div></div>
+    </section>
   </div>
 </main>
 </div>
+<div class="shade" id="shade" hidden></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Student details" hidden></div>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)},D=null,TZ='Africa/Algiers';
+  var metric='signups',range=30,page=0,PER=25,sortKey='seen',sortDir=-1,lastFocus=null;
+  var METRICS=[['signups','New accounts'],['active','Connected'],['views','Page views'],['docs','Documents'],['mocks','Mocks'],['orders','Orders']];
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function day(t){return t?new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:TZ}):'—'}
+  function short(t){return new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:TZ})}
   function when(t){return t?new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:TZ}):'never'}
+  function age(t){return t?Date.now()-new Date(t).getTime():Infinity}
+  function ago(t){
+    if(!t)return 'never';var m=Math.floor(age(t)/60000);
+    if(m<1)return 'just now';if(m<60)return m+' min ago';if(m<1440)return Math.floor(m/60)+' h ago';
+    var d=Math.floor(m/1440);return d<30?d+(d===1?' day ago':' days ago'):day(t);
+  }
   function isToday(t){return !!t&&day(t)===day(Date.now())}
   function money(c,cur){return new Intl.NumberFormat('en-GB',{style:'currency',currency:(cur||'EUR').toUpperCase()}).format((c||0)/100)}
-  function cards(id,list){$(id).innerHTML=list.map(function(x){return '<div class="k"><span>'+x[0]+'</span><b>'+esc(x[1])+'</b><small>'+esc(x[2]||'')+'</small></div>'}).join('')}
-  function table(head,rows,empty){return rows.length?'<table><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>':'<div class="empty">'+empty+'</div>'}
-  function chart(title,key){
-    var d=D.daily||[],max=Math.max.apply(null,d.map(function(x){return x[key]}).concat([1])),sum=d.reduce(function(a,x){return a+x[key]},0);
-    return '<div class="box"><b>'+title+'</b> <span class="sub">'+(key==='active'?'highest day: '+(sum?max:0):'total: '+sum)+'</span><div class="bars">'+
-      d.map(function(x){return '<i'+(x[key]?'':' data-z')+' style="height:'+Math.round(x[key]/max*100)+'%" title="'+esc(x.day)+': '+x[key]+'"></i>'}).join('')+
-      '</div><div class="ax"><span>'+(d.length?day(d[0].day):'')+'</span><span>today</span></div></div>';
+  function num(n){return n==null?'—':Math.round(n*10)/10}
+  function pct(a,b){return b?Math.round(a/b*1000)/10:0}
+  function plural(n,w){return n+' '+w+(n===1?'':'s')}
+  function docName(d){
+    var p=String(d||'').split('/'),file=(p.pop()||'').replace(/\.pdf$/i,'').replace(/^\d+-/,'').replace(/-/g,' ');
+    file=file.charAt(0).toUpperCase()+file.slice(1);
+    return p.length?file+' ('+p.join('/')+')':file;
   }
-  function people(){
+  function cards(id,list){$(id).innerHTML=list.map(function(x){return '<div class="k" style="--c:var(--'+(x[3]||'grape')+')"><span>'+x[0]+'</span><b>'+esc(x[1])+'</b><small>'+(x[2]||'')+'</small></div>'}).join('')}
+  function table(head,rows,empty){return rows.length?'<table><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>':'<div class="empty">'+empty+'</div>'}
+  function meters(list,max,color,empty){return list.length?list.map(function(x){return '<div class="row"><div><span title="'+esc(x[0])+'">'+esc(x[0])+'</span><span>'+esc(x[2])+'</span></div><div class="meter" style="--c:var(--'+color+')"><i style="width:'+Math.min(100,max?x[1]/max*100:0)+'%"></i></div></div>'}).join(''):'<div class="empty">'+empty+'</div>'}
+  function accessTag(p){return p.status==='active'?'<span class="tag ok">'+esc(p.plan)+'</span>':p.status?'<span class="tag bad">'+esc(p.status)+'</span>':'<span class="tag">free</span>'}
+  function orderTag(status,amount){var cls=status==='paid'?(amount?'ok':'free'):'bad';return '<span class="tag '+cls+'">'+esc(status==='paid'&&!amount?'free':status)+'</span>'}
+
+  /* ---------- overview ---------- */
+  function trend(){
+    var d=(D.daily||[]).slice(-range),vals=d.map(function(x){return +x[metric]||0});
+    var max=Math.max.apply(null,vals.concat([1])),sum=vals.reduce(function(a,b){return a+b},0);
+    var label=METRICS.filter(function(m){return m[0]===metric})[0][1];
+    $('big').textContent=metric==='active'?'Best day: '+(sum?max:0):sum+' in '+range+' days';
+    $('bars').innerHTML=d.map(function(x,i){return '<i'+(vals[i]?'':' data-z')+' style="--h:'+Math.round(vals[i]/max*100)+'%" title="'+esc(short(x.day))+' · '+label+': '+vals[i]+'"></i>'}).join('');
+    $('bars').setAttribute('role','img');$('bars').setAttribute('aria-label',label+' per day, last '+range+' days');
+    $('ax').innerHTML=d.length?'<span>'+short(d[0].day)+'</span><span>today</span>':'';
+    $('note').textContent=(metric==='active'||metric==='views')?'Recorded from '+(D.tracking_since?day(D.tracking_since):'today')+'. Earlier days show empty.':'';
+    $('metric').innerHTML=METRICS.map(function(m){return '<button type="button" data-v="'+m[0]+'" aria-pressed="'+(m[0]===metric)+'">'+m[1]+'</button>'}).join('');
+    $('range').innerHTML=[7,14,30].map(function(n){return '<button type="button" data-v="'+n+'" aria-pressed="'+(n===range)+'">'+n+' days</button>'}).join('');
+  }
+  function feed(){
+    var K={signup:['grape','created an account'],order:['coral','placed an order'],doc:['sky','opened'],mock:['mint','finished a mock']};
+    $('feed').innerHTML=(D.feed||[]).map(function(e){
+      var k=K[e.kind]||['grape',e.kind],extra='';
+      if(e.kind==='doc')extra=' '+esc(docName(e.detail));
+      if(e.kind==='mock')extra=' · '+esc(e.detail)+' / 90';
+      if(e.kind==='order'){var o=String(e.detail).split('|');extra=' · '+esc(money(+o[1],o[2]))+' ('+esc(o[3])+')'}
+      return '<div class="ev" style="--c:var(--'+k[0]+')"><i></i><p><b>'+esc(e.email)+'</b> '+k[1]+extra+'<small>'+esc(ago(e.at))+'</small></p></div>';
+    }).join('')||'<div class="empty">Nothing yet.</div>';
+  }
+  function overview(){
+    var u=D.users,s=D.sales,st=D.study;
+    var diff=u.new_7-(u.new_prev_7||0);
+    var rev=(s.revenue||[]).length?s.revenue:[{currency:'EUR',total:0,d30:0}];
+    cards('kv',[
+      ['Accounts',u.total,u.new_today+' new today','grape'],
+      ['New in 7 days',u.new_7,'<span class="'+(diff>=0?'up':'down')+'">'+(diff>=0?'▲ ':'▼ ')+Math.abs(diff)+'</span> vs the 7 days before','sky'],
+      ['Connected today',u.active_today,u.online_now+' online now · '+u.active_7+' in 7 days','mint'],
+      ['Paying buyers',s.paying,pct(s.paying,u.total)+'% of accounts','sun'],
+      ['Sales total',rev.map(function(r){return money(r.total,r.currency)}).join(' + '),rev.map(function(r){return money(r.d30,r.currency)}).join(' + ')+' in 30 days','coral']
+    ]);
+    trend();feed();
+    var steps=[['Created an account',u.total],['Answered a question',st.students_with_answers],['Opened a course document',st.students_with_docs],['Finished a mock exam',st.students_with_mocks],['Paid',s.paying]];
+    $('funnel').innerHTML=meters(steps.map(function(x){return [x[0],x[1],x[1]+' · '+pct(x[1],u.total)+'%']}),u.total,'grape','No account yet.');
+    $('health').innerHTML=meters([
+      ['Sign in with Google',u.google,u.google+' of '+u.total],
+      ['Sign in with email',u.total-u.google,(u.total-u.google)+' of '+u.total],
+      ['Connected in the last 30 days',u.active_30,u.active_30+' of '+u.total],
+      ['Came back on a second day',u.returning,u.returning+' of '+u.tracked+' tracked'],
+      ['Email not confirmed',u.unconfirmed,u.unconfirmed+' of '+u.total]
+    ].map(function(x,i){if(i===3)x[1]=u.tracked?x[1]/u.tracked*u.total:0;return x}),u.total,'mint','No account yet.')+
+      '<div class="sub">'+u.views_today+' page views today, '+u.views_30+' in 30 days, by signed-in accounts only.</div>';
+  }
+
+  /* ---------- students ---------- */
+  var COLS=[['name','Student'],['status','Access'],['seen','Last seen'],['joined','Joined'],['days','Days active'],['answers','Answers'],['docs','Documents'],['mocks','Mocks'],['best','Best score']];
+  function filtered(){
     var q=$('q').value.trim().toLowerCase(),f=$('f').value;
     var list=(D.people||[]).filter(function(p){
       if(q&&(p.email+' '+p.name).toLowerCase().indexOf(q)<0)return false;
       if(f==='today')return isToday(p.seen);
+      if(f==='week')return age(p.seen)<7*864e5;
+      if(f==='new')return age(p.joined)<7*864e5;
       if(f==='buy')return p.status==='active';
       if(f==='no')return p.status!=='active';
+      if(f==='hot')return p.status!=='active'&&(p.answers>=20||p.mocks>0||p.docs>=2);
       if(f==='idle')return !p.answers;
+      if(f==='unconf')return p.confirmed===false;
       return true;
     });
-    $('count').textContent=list.length+' account'+(list.length===1?'':'s');
-    $('people').innerHTML=table(['Name','Email','Access','Last seen','Joined','Sign-in','Answers','Mocks','Documents'],list.map(function(p){
-      var a=p.status==='active'?'<span class="tag ok">'+esc(p.plan)+'</span>':p.status?'<span class="tag bad">'+esc(p.status)+'</span>':'<span class="tag">none</span>';
-      return [esc(p.name||'—'),esc(p.email),a,esc(when(p.seen)),esc(day(p.joined)),esc(p.provider),+p.answers,+p.mocks,+p.docs];
-    }),'No account matches.');
+    var val=function(p){
+      var v=p[sortKey];
+      if(sortKey==='name')return (p.name||p.email).toLowerCase();
+      if(sortKey==='status')return p.status==='active'?1:0;
+      if(sortKey==='seen'||sortKey==='joined')return v?new Date(v).getTime():0;
+      return v==null?-1e9:+v;
+    };
+    return list.sort(function(a,b){var x=val(a),y=val(b);return x<y?-sortDir:x>y?sortDir:0});
+  }
+  function people(){
+    var list=filtered(),pages=Math.max(1,Math.ceil(list.length/PER));
+    page=Math.min(page,pages-1);
+    $('count').textContent=plural(list.length,'account')+' · click a row for details';
+    $('page').textContent='Page '+(page+1)+' of '+pages;
+    $('prev').disabled=page===0;$('next').disabled=page>=pages-1;
+    var head=COLS.map(function(c){return '<th aria-sort="'+(c[0]===sortKey?(sortDir>0?'ascending':'descending'):'none')+'"><button type="button" data-s="'+c[0]+'">'+c[1]+(c[0]===sortKey?(sortDir>0?' ↑':' ↓'):'')+'</button></th>'}).join('');
+    $('people').innerHTML=list.length?'<table><thead><tr>'+head+'</tr></thead><tbody>'+list.slice(page*PER,(page+1)*PER).map(function(p){
+      return '<tr tabindex="0" data-email="'+esc(p.email)+'"><td><div class="who"><span class="av">'+esc((p.name||p.email).charAt(0).toUpperCase())+'</span><span>'+esc(p.name||'—')+'<small>'+esc(p.email)+'</small></span></div></td>'+
+        '<td>'+accessTag(p)+'</td><td title="'+esc(when(p.seen))+'">'+esc(ago(p.seen))+'</td><td>'+esc(day(p.joined))+'</td><td>'+(+p.days)+'</td><td>'+(+p.answers)+'</td><td>'+(+p.docs)+'</td><td>'+(+p.mocks)+'</td><td>'+num(p.best)+'</td></tr>';
+    }).join('')+'</tbody></table>':'<div class="empty">No account matches.</div>';
+  }
+  function csv(){
+    var cols=['name','email','provider','status','plan','joined','seen','days','views','answers','docs','mocks','best','xp','streak'];
+    var cell=function(v){v=v==null?'':String(v);if(/^[=+\-@\t\r]/.test(v)&&isNaN(+v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+    var text=[cols.join(',')].concat(filtered().map(function(p){return cols.map(function(c){return cell(p[c])}).join(',')})).join('\r\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+text],{type:'text/csv;charset=utf-8'}));
+    a.download='imatpath-students-'+new Date().toISOString().slice(0,10)+'.csv';a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+  }
+  function openStudent(email){
+    var p=(D.people||[]).filter(function(x){return x.email===email})[0];if(!p)return;
+    var kv=function(k,v){return '<div class="kv"><span>'+k+'</span><span>'+v+'</span></div>'};
+    var fact=function(v,l){return '<div><b>'+esc(v)+'</b><span>'+l+'</span></div>'};
+    var list=function(title,head,rows,empty){return '<h3>'+title+'</h3><div class="scroll">'+table(head,rows,empty)+'</div>'};
+    $('drawer').innerHTML='<div class="head"><span>'+accessTag(p)+'</span><button type="button" id="close">Close</button></div>'+
+      '<h2>'+esc(p.name||p.email)+'</h2><div class="sub">'+esc(p.email)+' <button type="button" id="copy">Copy email</button></div>'+
+      '<div class="facts">'+fact(p.answers,'questions answered')+fact(p.docs,'documents')+fact(p.mocks,'mock exams')+fact(num(p.best),'best score / 90')+fact(p.xp,'XP, level '+(+p.level))+fact(p.streak,'day streak (best '+(+p.longest_streak)+')')+'</div>'+
+      '<h3>Account</h3>'+kv('Joined',esc(when(p.joined)))+kv('Last seen',esc(when(p.seen)))+kv('Days active',+p.days)+kv('Page views',+p.views)+kv('Sign-in',esc(p.provider))+kv('Email confirmed',p.confirmed===false?'no':'yes')+(p.access_since?kv('Access since',esc(day(p.access_since))):'')+
+      list('Orders',['Date','Product','Amount','Status'],(p.orders||[]).map(function(o){return [esc(day(o.at)),esc(o.product||''),esc(money(o.amount,o.currency)),orderTag(o.status,o.amount)]}),'No order.')+
+      list('Mock exams',['Date','Exam','Score','Right / wrong / blank'],(p.mock_list||[]).map(function(m){return [esc(day(m.at)),esc(m.exam),num(m.score),(+m.correct)+' / '+(+m.wrong)+' / '+(+m.blank)]}),'No mock exam saved.')+
+      '<h3>Documents opened</h3>'+((p.doc_list||[]).map(function(d){return kv(esc(docName(d.doc)),esc(day(d.at)))}).join('')||'<div class="empty">None.</div>');
+    lastFocus=document.activeElement;$('drawer').hidden=false;$('shade').hidden=false;$('drawer').scrollTop=0;
+    $('close').onclick=closeStudent;$('close').focus();
+    $('copy').onclick=function(){var b=this;if(navigator.clipboard)navigator.clipboard.writeText(p.email).then(function(){b.textContent='Copied'})};
+  }
+  function closeStudent(){if($('drawer').hidden)return;$('drawer').hidden=true;$('shade').hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+
+  /* ---------- sales + study ---------- */
+  function sales(){
+    var s=D.sales,rev=(s.revenue||[]).length?s.revenue:[{currency:'EUR',today:0,d30:0,total:0,refunded:0}];
+    var m=function(k){return rev.map(function(r){return money(r[k],r.currency)}).join(' + ')};
+    cards('ks',[['Sales today',m('today'),'before Polar fees and tax','mint'],['Sales 30 days',m('d30'),'before Polar fees and tax','sky'],['Sales total',m('total'),m('refunded')+' refunded','coral'],
+      ['Orders',s.orders,s.free_orders+' free, '+s.refunds+' refunded','grape'],['With access',s.with_access,s.paying+' paid for it','sun']]);
+    $('orders').innerHTML=table(['Date','Email','Product','Amount','Code','Status'],(s.recent||[]).map(function(o){
+      return [esc(when(o.created_at)),esc(o.email),esc(o.product||''),esc(money(o.amount,o.currency)),esc(o.discount_code||'—'),orderTag(o.status,o.amount)];
+    }),'No order yet.');
+    $('access').innerHTML=table(['Email','Plan','Status','Since'],(s.access||[]).map(function(a){return [esc(a.email),esc(a.plan),'<span class="tag '+(a.status==='active'?'ok':'bad')+'">'+esc(a.status)+'</span>',esc(day(a.since))]}),'Nobody besides you.');
+    $('codes').innerHTML=table(['Code','Orders','Net sales'],(s.codes||[]).map(function(c){return [esc(c.code),+c.orders,esc(money(c.net,c.currency))]}),'No code used yet.');
+  }
+  function study(){
+    var st=D.study,total=D.users.total;
+    cards('kst',[['Students practising',st.students_with_answers,pct(st.students_with_answers,total)+'% of accounts','grape'],['Questions answered',st.answers,'all students together','sky'],
+      ['Mock exams',st.mocks,'by '+plural(st.students_with_mocks,'student'),'mint'],['Average mock score',num(st.mock_average),'best: '+num(st.mock_best)+' / 90','sun'],['Document opens',st.doc_opens,'by '+plural(st.students_with_docs,'student'),'coral']]);
+    var td=st.top_docs||[],sj=st.subjects||[];
+    $('topdocs').innerHTML=meters(td.map(function(x){return [docName(x.doc),x.n,x.n]}),td.length?td[0].n:0,'grape','No document opened yet.');
+    $('subjects').innerHTML=meters(sj.map(function(x){var n=String(x.subject).replace(/\.pdf$/,'');return [n.indexOf('-')>0?'Other':n.charAt(0).toUpperCase()+n.slice(1),x.n,x.n]}),sj.length?sj[0].n:0,'sky','No document opened yet.');
+    var best=(D.people||[]).filter(function(p){return p.mocks}).sort(function(a,b){return b.best-a.best}).slice(0,10);
+    $('best').innerHTML=table(['Student','Best','Average','Mocks'],best.map(function(p){return [esc(p.name||p.email),num(p.best),num(p.mean),+p.mocks]}),'No mock exam saved yet.');
+    $('fb').innerHTML=table(['Date','Email','Rating','Comment'],(D.feedback||[]).map(function(x){return [esc(day(x.at)),esc(x.email||'—'),esc(x.rating),'<span style="white-space:normal">'+esc(x.comment||'')+'</span>']}),'No feedback yet.');
+  }
+
+  /* ---------- page ---------- */
+  var TITLES={overview:'Overview',students:'Students',sales:'Sales',study:'Study activity'};
+  function show(tab){
+    if(!TITLES[tab])tab='overview';
+    Object.keys(TITLES).forEach(function(k){$('t-'+k).hidden=k!==tab});
+    [].forEach.call(document.querySelectorAll('nav button'),function(b){b.setAttribute('aria-selected',b.dataset.tab===tab)});
+    $('title').textContent=TITLES[tab];
+    if(location.hash!=='#'+tab)history.replaceState(null,'','#'+tab);
   }
   function render(data){
-    D=data;var u=D.users,s=D.sales,st=D.study;
+    D=data;
     $('when').textContent='Updated '+when(D.generated_at)+' (Algiers time). Your own account is not counted.';
-    cards('kv',[['Online now',u.online_now,'seen in the last 10 minutes'],['Today',u.active_today,'accounts that connected'],['Last 7 days',u.active_7,'accounts that connected'],['Last 30 days',u.active_30,'accounts that connected'],['Accounts',u.total,u.google+' with Google'],['New today',u.new_today,u.new_7+' in 7 days, '+u.new_30+' in 30']]);
-    var rev=(s.revenue||[]).length?s.revenue:[{currency:'EUR',today:0,d30:0,total:0}];
-    var m=function(k){return rev.map(function(r){return money(r[k],r.currency)}).join(' + ')};
-    cards('ks',[['Paying buyers',s.paying,u.total?(Math.round(s.paying/u.total*1000)/10)+'% of accounts':''],['With access',s.with_access,'includes free codes'],['Orders',s.orders,s.free_orders+' free, '+s.refunds+' refunded'],['Sales today',m('today'),'before Polar fees and tax'],['Sales 30 days',m('d30'),'before Polar fees and tax'],['Sales total',m('total'),'refunds removed']]);
-    $('ch').innerHTML=chart('New accounts','signups')+chart('Connected per day','active')+chart('Orders','orders')+
-      '<div class="sub" style="grid-column:1/-1">Daily connections are recorded from '+esc(D.tracking_since?day(D.tracking_since):'today')+'. Earlier days show empty.</div>';
-    $('orders').innerHTML=table(['Date','Email','Product','Amount','Code','Status'],(s.recent||[]).map(function(o){
-      var cls=o.status==='paid'?(o.amount?'ok':'free'):'bad';
-      return [esc(when(o.created_at)),esc(o.email),esc(o.product||''),esc(money(o.amount,o.currency)),esc(o.discount_code||'—'),'<span class="tag '+cls+'">'+esc(o.status==='paid'&&!o.amount?'free':o.status)+'</span>'];
-    }),'No order yet.');
-    cards('kst',[['Students practising',st.students_with_answers,'answered at least one question'],['Questions answered',st.answers,'all students together'],['Mock exams',st.mocks,'saved results'],['Document opens',st.doc_opens,'course PDFs']]);
-    $('topdocs').innerHTML='<b>Most opened documents</b>'+table(['Document','Students'],(st.top_docs||[]).map(function(x){return [esc(x.doc.replace(/\.pdf$/,'')),+x.n]}),'No document opened yet.');
-    $('fb').innerHTML='<b>Feedback</b>'+table(['Date','Email','Rating','Comment'],(D.feedback||[]).map(function(x){return [esc(day(x.at)),esc(x.email||'—'),esc(x.rating),'<span style="white-space:normal">'+esc(x.comment||'')+'</span>']}),'No feedback yet.');
-    people();$('msg').hidden=true;$('app').hidden=false;
+    $('nStudents').textContent=D.users.total;$('nSales').textContent=D.sales.orders;
+    overview();people();sales();study();
+    $('msg').hidden=true;$('app').hidden=false;
   }
   async function load(){
     var A=window.ImatAuth,session=A&&await A.getSession();
@@ -116,7 +371,22 @@ td{padding:8px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tab
     if(r.error){$('app').hidden=true;$('msg').hidden=false;$('msg').textContent=r.error.code==='42501'?'This page is for the site owner only. Sign in with the owner account.':'Could not load the numbers. Press Refresh.';return;}
     render(r.data);
   }
-  $('re').onclick=load;$('q').oninput=function(){if(D)people()};$('f').onchange=function(){if(D)people()};
+  document.querySelector('nav').onclick=function(e){var b=e.target.closest('button');if(b){show(b.dataset.tab);window.scrollTo(0,0)}};
+  $('metric').onclick=function(e){var b=e.target.closest('button');if(b){metric=b.dataset.v;trend()}};
+  $('range').onclick=function(e){var b=e.target.closest('button');if(b){range=+b.dataset.v;trend()}};
+  $('people').onclick=function(e){
+    var s=e.target.closest('button[data-s]');
+    if(s){if(sortKey===s.dataset.s)sortDir=-sortDir;else{sortKey=s.dataset.s;sortDir=sortKey==='name'?1:-1}page=0;people();return;}
+    var r=e.target.closest('tr[data-email]');if(r)openStudent(r.dataset.email);
+  };
+  $('people').onkeydown=function(e){if(e.key==='Enter'&&e.target.matches('tr[data-email]'))openStudent(e.target.dataset.email)};
+  $('q').oninput=$('f').onchange=function(){page=0;if(D)people()};
+  $('prev').onclick=function(){page--;people()};$('next').onclick=function(){page++;people()};
+  $('csv').onclick=function(){if(D)csv()};
+  $('shade').onclick=closeStudent;
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeStudent()});
+  $('re').onclick=load;
+  show(location.hash.slice(1));
   window.renderAdmin=render;
   if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))load();else $('msg').textContent='Preview: no data here.';
 })();
