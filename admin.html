@@ -354,7 +354,7 @@ tr[data-email]{cursor:pointer}tr[data-email]:hover{background:var(--lav)}
 
   function partners(P){
     $('partners').innerHTML=table(['Partner','Link','Clicks','Sign-ups','Sales','Earned','Payable','Pending','Paid','To pay','PayPal'],(P||[]).map(function(p){
-      return ['<a href="partner.html?code='+encodeURIComponent(p.code)+'" target="_blank" rel="noopener"><b>'+esc(p.name)+'</b> ↗</a> <span class="tag">'+Math.round(p.rate*100)+'%</span>','imatpath.pages.dev/?ref='+esc(p.code),+p.clicks,+p.signups,+p.sales,esc(money(p.earned)),esc(money(p.payable)),esc(money(p.pending)),esc(money(p.paid_out)),'<b>'+esc(money(p.balance))+'</b>',esc(p.paypal||'—')];
+      return ['<a href="partner.html?code='+encodeURIComponent(p.code)+'" target="_blank" rel="noopener"><b>'+esc(p.name)+'</b> ↗</a> <span class="tag">'+Math.round(p.rate*100)+'%</span>','imatpath.app/?ref='+esc(p.code),+p.clicks,+p.signups,+p.sales,esc(money(p.earned)),esc(money(p.payable)),esc(money(p.pending)),esc(money(p.paid_out)),'<b>'+esc(money(p.balance))+'</b>',esc(p.paypal||'—')];
     }),'No partner yet.');
   }
   /* ---------- page ---------- */

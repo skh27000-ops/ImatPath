@@ -178,7 +178,7 @@ td{padding:10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular
     D=data;
     $('hi').textContent='Hi '+D.name+' 👋';
     $('when').textContent='Updated '+new Date(D.generated_at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:TZ})+' (Algiers time)';
-    $('url').textContent='https://imatpath.pages.dev/?ref='+D.code;
+    $('url').textContent='https://imatpath.app/?ref='+D.code;
     $('rate').textContent=$('rate2').textContent=Math.round(D.rate*100)+'%';$('guide').hidden=false;$('pp').value=D.paypal||'';
     cards('money',[
       ['To be paid',money(D.balance),'payable and not yet paid','mint'],
