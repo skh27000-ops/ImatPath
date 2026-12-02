@@ -5,7 +5,6 @@
 window.ImatPay = {
   ENABLED: true,
   CHECKOUT: {
-    selfstudy: 'https://buy.polar.sh/polar_cl_bh8BnGwcQEOZdexy0eTrIAqey3lBR76fyc4zX27G46Q',
-    application: ''
+    selfstudy: 'https://buy.polar.sh/polar_cl_bh8BnGwcQEOZdexy0eTrIAqey3lBR76fyc4zX27G46Q'
   }
 };
