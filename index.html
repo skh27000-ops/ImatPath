@@ -558,7 +558,7 @@ addEventListener('keydown',e=>{if($('#tp0').hidden||e.target.matches('input,text
 showQ();
 // predictor — animated gauge + verdict
 let shown=0,want=0,praf=0,lastV='';
-const VD=[[20,'Just getting started 🌱','#FFE3E8','#FF5C7A'],[40,'Building momentum 💪','#FFF1C9','#FFC83D'],[55,'Getting competitive 🔥','#E6F8FF','#49C5F5'],[70,'Strong score ⭐','#E5FBF3','#27D3A2'],[91,'Outstanding 🏆','#EDE6FF','#6C3BFF']];
+const VD=[[20,'Calculated score','#FFE3E8','#FF5C7A'],[40,'Calculated score','#FFF1C9','#FFC83D'],[55,'Calculated score','#E6F8FF','#49C5F5'],[70,'Calculated score','#E5FBF3','#27D3A2'],[91,'Calculated score','#EDE6FF','#6C3BFF']];
 const tween=()=>{shown+=(want-shown)*.18;if(Math.abs(want-shown)<.05)shown=want;$('#sv').textContent=shown.toFixed(1);praf=shown!=want?requestAnimationFrame(tween):0};
 const pr=()=>{let c=+$('#rc').value,i=+$('#ri').value;if(c+i>60){i=60-c;$('#ri').value=i}$('#cv').textContent=c;$('#iv').textContent=i;want=Math.max(0,1.5*c-.4*i);
  if(!praf)praf=requestAnimationFrame(tween);$('#gf').style.strokeDashoffset=(276.46*(1-want/90)).toFixed(2);
