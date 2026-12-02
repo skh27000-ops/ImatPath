@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Question Bank — ImatPath</title>
-<meta name="description" content="4,000+ original IMAT-style questions with detailed worked solutions, chapter-level filtering, bookmarks, and Gemini AI Tutor.">
+<meta name="description" content="4,000+ original IMAT-style questions with detailed worked solutions, chapter-level filtering, and bookmarks.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
 <link rel="icon" type="image/png" href="favicon.png?v=3">
@@ -365,7 +365,7 @@
     <div>
       <span class="eyebrow" data-rv>Curated Official Syllabus Practice</span>
       <h1 class="lm"><span>Question <em>Bank.</em></span></h1>
-      <p class="top-sub" data-rv style="--d:.15s">4,000+ IMAT-style questions with worked solutions and AI tutor explanations.</p>
+      <p class="top-sub" data-rv style="--d:.15s">4,000+ IMAT-style questions with full worked solutions.</p>
     </div>
     <div class="cd-chip" data-rv style="--d:.2s" role="timer" aria-label="Countdown to IMAT 2027">
       <span class="big"><span id="cdDays">356</span><small> days<br>to IMAT</small></span>
@@ -1082,43 +1082,6 @@ function getSubjectAttempted(subId){
   return attempted;
 }
 
-window.toggleAITutor = function() {
-  const container = document.getElementById('ai-tutor-container');
-  if(!container) return;
-  container.style.display = (container.style.display === 'none') ? 'block' : 'none';
-};
-
-window.askAITutor = async function() {
-  const inputEl = document.getElementById('ai-tutor-input');
-  const responseEl = document.getElementById('ai-tutor-response');
-  const submitBtn = document.getElementById('ai-tutor-submit');
-  const query = inputEl.value.trim();
-  if(!query) return;
-
-  if(!window.ImatAITutor) {
-    responseEl.style.display = 'block';
-    responseEl.innerHTML = '<span style="color:var(--red);">Error: AI Tutor module not loaded.</span>';
-    return;
-  }
-
-  submitBtn.disabled = true;
-  submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Asking AI...';
-  responseEl.style.display = 'none';
-
-  try {
-    const q = subjects.find(s => s.id === state.subject).questions[state.qIdx];
-    const htmlResponse = await window.ImatAITutor.ask(q, query);
-    responseEl.innerHTML = htmlResponse;
-    responseEl.style.display = 'block';
-  } catch(e) {
-    responseEl.innerHTML = '<span style="color:var(--red);">Error: ' + e.message + '</span>';
-    responseEl.style.display = 'block';
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send to AI Tutor';
-  }
-};
-
 function render(){
   const app = document.getElementById('app');
   if(!app) return;
@@ -1158,7 +1121,7 @@ function renderHome(){
       <div class="qb-hero-txt">
         <span class="eyebrow">Choose your world</span>
         <h2>Pick a subject.<br><em>Level it up.</em></h2>
-        <p>Every chapter comes with step-by-step solutions and an AI tutor on call.</p>
+        <p>Every chapter comes with step-by-step solutions.</p>
       </div>
       <div class="qb-ring" style="--p:${done}" title="${done}% of the bank attempted"><span><b>${done}%</b><small>attempted</small></span></div>
       <div class="qb-mini">
@@ -1413,15 +1376,6 @@ function renderQuiz(){
               <div class="sol-verdict">${isCorrect ? 'Correct! Nice one.' : 'Not quite — let’s learn from it.'}</div>
             </div>
             <div class="sol-body">${q.solution}</div>
-
-            <div class="ai-box">
-              <button class="btn ghost sm" onclick="toggleAITutor()" style="width:100%"><i class="fas fa-sparkles" style="color:var(--grape)"></i> Ask AI Tutor About This Question</button>
-              <div id="ai-tutor-container" style="display:none;margin-top:12px;">
-                <textarea id="ai-tutor-input" class="ai-in" placeholder="e.g. Why is choice B wrong? Explain the physiology..."></textarea>
-                <button class="btn sm" onclick="askAITutor()" style="width:100%" id="ai-tutor-submit"><i class="fas fa-paper-plane"></i> Send to AI Tutor</button>
-                <div id="ai-tutor-response" class="ai-out" style="display:none"></div>
-              </div>
-            </div>
           </div>
         ` : ''}
       </div>
@@ -1691,6 +1645,5 @@ if(targetChapter) {
 })();
 </script>
 <script src="xp-system.js"></script>
-<script src="ai-tutor.js"></script>
 </body>
 </html>
