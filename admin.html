@@ -330,12 +330,18 @@ tr[data-email]{cursor:pointer}tr[data-email]:hover{background:var(--lav)}
 
   /* ---------- sales + study ---------- */
   function sales(){
-    var s=D.sales,rev=(s.revenue||[]).length?s.revenue:[{currency:'EUR',today:0,d30:0,total:0,refunded:0}];
-    var m=function(k){return rev.map(function(r){return money(r[k],r.currency)}).join(' + ')};
-    cards('ks',[['Sales today',m('today'),'before Polar fees and tax','mint'],['Sales 30 days',m('d30'),'before Polar fees and tax','sky'],['Sales total',m('total'),m('refunded')+' refunded','coral'],
-      ['Orders',s.orders,s.free_orders+' free, '+s.refunds+' refunded','grape'],['With access',s.with_access,s.paying+' paid for it','sun']]);
-    $('orders').innerHTML=table(['Date','Email','Product','Amount','Code','Status'],(s.recent||[]).map(function(o){
-      return [esc(when(o.created_at)),esc(o.email),esc(o.product||''),esc(money(o.amount,o.currency)),esc(o.discount_code||'—'),orderTag(o.status,o.amount)];
+    var s=D.sales,rev=(s.revenue||[]).length?s.revenue:[{currency:'EUR',today:0,d30:0,total:0,refunded:0,fees:0,tax:0,earned:0}];
+    var m=function(k){return rev.map(function(r){return money(r[k]||0,r.currency)}).join(' + ')};
+    var prov=(s.by_provider||[]).map(function(p){return esc(p.provider)+' '+p.orders}).join(' · ')||'no paid order yet';
+    cards('ks',[['Sales today',m('today'),'before tax','mint'],['Sales 30 days',m('d30'),'before tax','sky'],['Sales total',m('total'),m('refunded')+' refunded','coral'],
+      ['You receive',m('earned'),'after fees and tax (Paddle orders)','mint'],['Platform fees',m('fees'),'tax collected: '+m('tax'),'sun'],
+      ['Orders',s.orders,s.free_orders+' free, '+s.refunds+' refunded · '+prov,'grape'],['With access',s.with_access,s.paying+' paid for it','sun']]);
+    var dash=function(v,cur){return v==null?'—':esc(money(v,cur))};
+    var provTag=function(p){return '<span class="tag '+(p==='paddle'?'ok':'')+'">'+esc(p||'polar')+'</span>'};
+    var method={card:'Card',paypal:'PayPal',apple_pay:'Apple Pay',google_pay:'Google Pay',bank_transfer:'Bank transfer'};
+    $('orders').innerHTML=table(['Date','Email','Product','Platform','Paid (before tax)','Tax','Fee','You receive','Method','Status','Order'],(s.recent||[]).map(function(o){
+      return [esc(when(o.created_at)),esc(o.email),esc(o.product||''),provTag(o.provider),esc(money(o.amount,o.currency)),dash(o.tax,o.currency),dash(o.fee,o.currency),dash(o.earnings,o.currency),
+        esc(o.payment_method?(method[o.payment_method]||o.payment_method):'—'),orderTag(o.status,o.amount),'<span title="'+esc(o.order_id||'')+'">'+esc(String(o.order_id||'').slice(-8))+'</span>'];
     }),'No order yet.');
     $('access').innerHTML=table(['Email','Plan','Status','Since'],(s.access||[]).map(function(a){return [esc(a.email),esc(a.plan),'<span class="tag '+(a.status==='active'?'ok':'bad')+'">'+esc(a.status)+'</span>',esc(day(a.since))]}),'Nobody besides you.');
     $('codes').innerHTML=table(['Code','Orders','Net sales'],(s.codes||[]).map(function(c){return [esc(c.code),+c.orders,esc(money(c.net,c.currency))]}),'No code used yet.');

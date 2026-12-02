@@ -66,10 +66,15 @@ Deno.serve(async (req: Request) => {
     if (ue || !email) return json({ ok: true, skipped: "account not found" });
 
     const t = data?.details?.totals ?? {};
-    const net = Math.max(0, cents(t.subtotal) - cents(t.discount)); // before tax, after discount: what the partner commission is based on
+    const gross = cents(t.total), tax = cents(t.tax);
+    const net = Math.max(0, gross - tax); // what the buyer paid before tax, after any discount: what the partner commission is based on (same whether Paddle adds tax or includes it)
+    const pay = (data?.payments ?? []).find((p: any) => String(p?.status) === "captured") ?? (data?.payments ?? [])[0];
     const { error: logError } = await db.from("orders").upsert({
-      order_id: orderId, email, user_id: userId, product: "ImatPath Self-Study",
-      amount: net, refunded_amount: 0, currency: String(data.currency_code || "EUR").toLowerCase(), discount_code: null,
+      order_id: orderId, email, user_id: userId, product: "ImatPath Self-Study", provider: "paddle",
+      amount: net, gross, tax, fee: t.fee != null ? cents(t.fee) : null, earnings: t.earnings != null ? cents(t.earnings) : null,
+      payment_method: pay?.method_details?.type ? String(pay.method_details.type) : null,
+      discount_id: data.discount_id ? String(data.discount_id) : null, customer_id: data.customer_id ? String(data.customer_id) : null,
+      refunded_amount: 0, currency: String(data.currency_code || "EUR").toLowerCase(), discount_code: null,
       status: "paid", created_at: data.billed_at || data.created_at || now, updated_at: now,
     }, { onConflict: "order_id", ignoreDuplicates: true }); // a redelivery must not reset a refund already recorded
     if (logError) console.error("order log failed", logError.message);
