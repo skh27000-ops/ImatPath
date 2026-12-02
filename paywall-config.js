@@ -7,7 +7,7 @@
            priceId = the Self-Study price in the Paddle catalog. With no token the Paddle button never shows. */
 window.ImatPay = {
   ENABLED: true,
-  PROVIDER: 'polar',
+  PROVIDER: 'paddle',   // switch back to 'polar' to use the Polar checkout link again
   CHECKOUT: {
     selfstudy: 'https://buy.polar.sh/polar_cl_bh8BnGwcQEOZdexy0eTrIAqey3lBR76fyc4zX27G46Q'
   },
