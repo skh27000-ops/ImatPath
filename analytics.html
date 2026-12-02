@@ -371,11 +371,11 @@
     <span class="rec-pip" data-pip aria-hidden="true"></span>
     <div>
       <span class="eyebrow">Coach Pip says</span>
-      <h3 id="recTitle">Your weakest link is <em>Physics</em> — and it's worth fixing first.</h3>
+      <h3 id="recTitle">Lowest accuracy: <em>Physics</em></h3>
       <p id="recText">Ten focused questions today would move your overall accuracy more than any other subject. Small reps, compounding returns.</p>
     </div>
     <div class="rec-ctas">
-      <a class="btn light" href="question-bank.html" id="recDrill">Drill Physics now <span class="ar">→</span></a>
+      <a class="btn light" href="question-bank.html" id="recDrill">Practise Physics <span class="ar">→</span></a>
       <a class="btn ghost-l" href="mock-exam.html">Or run a full mock</a>
     </div>
   </section>
@@ -555,7 +555,7 @@ const SUBJ=[['Biology',6],['Chemistry',-8],['Physics',-20],['Math',-1],['Logic',
   vals.forEach(([n,v],i)=>{
     const r=document.createElement('div');
     r.className='rb'+(n===weak[0]?' hot':'');
-    r.innerHTML='<span class="nm">'+n.toUpperCase()+(n===weak[0]?'<span class="warn">Focus here</span>':'')+'</span><span class="tr"><i style="--w:'+v+'%;--d:'+(i*0.1)+'s"></i></span><span class="pc">'+v+'%</span>';
+    r.innerHTML='<span class="nm">'+n.toUpperCase()+(n===weak[0]?'<span class="warn">Lowest</span>':'')+'</span><span class="tr"><i style="--w:'+v+'%;--d:'+(i*0.1)+'s"></i></span><span class="pc">'+v+'%</span>';
     box.appendChild(r);
   });
   new IntersectionObserver((es,o)=>es.forEach(e=>{
@@ -565,8 +565,8 @@ const SUBJ=[['Biology',6],['Chemistry',-8],['Physics',-20],['Math',-1],['Logic',
     }
   }),{threshold:.3}).observe(box);
   /* recommendation */
-  $('#recTitle').innerHTML='Your weakest link is <em>'+weak[0]+'</em> — and it\u2019s worth fixing first.';
-  $('#recDrill').innerHTML='Drill '+weak[0]+' now <span class="ar">→</span>';
+  $('#recTitle').innerHTML='Lowest accuracy: <em>'+weak[0]+'</em>';
+  $('#recDrill').innerHTML='Practise '+weak[0]+' <span class="ar">→</span>';
 })();
 
 /* penalty card */
