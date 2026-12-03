@@ -12,7 +12,21 @@
     return;
   }
 
-  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  // "Stay signed in": by default the session is kept on this device. If the person unticks the box on the sign-in page,
+  // it is kept for the current browser tab only and ends when the tab is closed.
+  const tabOnly = () => { try { return localStorage.getItem('imatpath_remember') === '0'; } catch (e) { return false; } };
+  const authStorage = {
+    getItem: (k) => sessionStorage.getItem(k) ?? localStorage.getItem(k),
+    setItem: (k, v) => {
+      if (tabOnly()) { sessionStorage.setItem(k, v); localStorage.removeItem(k); }
+      else { localStorage.setItem(k, v); sessionStorage.removeItem(k); }
+    },
+    removeItem: (k) => { localStorage.removeItem(k); sessionStorage.removeItem(k); }
+  };
+
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth: { storage: authStorage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  });
 
   const isLocalEnv = window.location.protocol === 'file:' || 
                      window.location.hostname === 'localhost' || 

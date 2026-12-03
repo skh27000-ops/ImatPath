@@ -153,6 +153,8 @@ a{text-decoration:none}
 .auth-forgot{text-align:right;margin:-6px 0 14px;font-size:.85rem;font-weight:700}
 .auth-forgot a,.auth-linkbtn{color:var(--grape);cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;background:none;border:0;font:inherit;font-weight:800;padding:0}
 .auth-forgot a:hover,.auth-linkbtn:hover{color:var(--coral)}
+.auth-remember{display:flex;align-items:center;gap:10px;margin:2px 0 14px;font-size:.9rem;font-weight:700;color:var(--ink-2);cursor:pointer}
+.auth-remember input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--grape);cursor:pointer}
 .auth-terms{display:none;align-items:flex-start;gap:10px;margin:2px 0 16px;font-size:.86rem;line-height:1.45;font-weight:600;color:var(--ink-2);cursor:pointer}
 .auth-terms input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--grape);cursor:pointer}
 .auth-terms a{color:var(--grape);font-weight:800;text-decoration:underline}
@@ -287,6 +289,7 @@ a{text-decoration:none}
         </div>
         <p class="auth-hint" id="pwHint">Use at least 6 characters. A mix of letters and numbers is safer.</p>
         <label class="auth-terms" id="fieldTerms" for="inputTerms"><input type="checkbox" id="inputTerms"><span>I have read and accept the <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a>, the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and the <a href="refund.html" target="_blank" rel="noopener">Refund Policy</a>.</span></label>
+        <label class="auth-remember" for="inputRemember"><input type="checkbox" id="inputRemember" checked><span>Stay signed in</span></label>
         <div class="auth-forgot" id="forgotRow"><a onclick="showView('forgot')">Forgot your password?</a></div>
         <button class="auth-submit" type="submit" id="submitBtn">
           <div class="spinner" id="spinner"></div>
@@ -380,7 +383,7 @@ a{text-decoration:none}
 <!-- Core Supabase & Auth Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="supabase.js"></script>
+<script src="supabase.js?v=2"></script>
 
 <script>
 // Auto-enter dashboard directly ONLY on local preview (file:/// or localhost)
@@ -557,6 +560,12 @@ async function resendVerify() {
   } catch (err) { showError(friendly(err)); }
 }
 
+/* ---------- stay signed in ---------- */
+function saveRemember() {
+  try { localStorage.setItem('imatpath_remember', document.getElementById('inputRemember').checked ? '1' : '0'); } catch (e) {}
+}
+try { if (localStorage.getItem('imatpath_remember') === '0') document.getElementById('inputRemember').checked = false; } catch (e) {}
+
 /* ---------- sign in / create account ---------- */
 async function handleSubmit(e) {
   e.preventDefault();
@@ -568,6 +577,7 @@ async function handleSubmit(e) {
   if (currentTab === 'signup' && !name) { showError('Please enter your first name.'); return; }
   if (currentTab === 'signup' && !document.getElementById('inputTerms').checked) { showError('Please tick the box to accept the Terms of Service, Privacy Policy and Refund Policy.'); return; }
   if (password.length < 6) { showError('Password must be at least 6 characters.'); return; }
+  saveRemember();
   setLoading(true);
   try {
     if (currentTab === 'signin') {
@@ -621,6 +631,7 @@ async function handleReset(e) {
 async function handleGoogle() {
   if (currentTab === 'signup' && !document.getElementById('inputTerms').checked) { showError('Please tick the box to accept the Terms of Service, Privacy Policy and Refund Policy.'); return; }
   try {
+    saveRemember();
     await window.ImatAuth.signInWithGoogle();
   } catch (err) {
     showError(friendly(err) || 'Google sign-in failed. Please try again.');

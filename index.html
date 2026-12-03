@@ -1,5 +1,13 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8">
+<script>
+/* Already signed in on this device: go straight to the dashboard. Not when browsing inside the site, nor on links with ?... or #... */
+(function(){try{var k='sb-wcbyuuysiaaicasxehgc-auth-token';
+ if(!(localStorage.getItem(k)||sessionStorage.getItem(k))||location.search||location.hash)return;
+ if(document.referrer&&new URL(document.referrer).origin===location.origin)return;
+ location.replace('dashboard.html');}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ImatPath — Complete IMAT 2027 preparation</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
